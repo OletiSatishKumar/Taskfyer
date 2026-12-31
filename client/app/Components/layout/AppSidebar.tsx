@@ -51,7 +51,7 @@ function AppSidebar({ collapsed, onToggle, onNavigate }: Props) {
       : {};
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-slate-50">
+    <div className="flex h-full min-h-0 flex-col bg-white">
       <div className={`flex h-14 flex-shrink-0 items-center border-b border-slate-200 ${collapsed ? "justify-center" : "gap-2 px-4"}`}>
         {!collapsed && (
           <Link href="/" className="mr-auto flex items-center gap-2" onClick={onNavigate}>
@@ -87,14 +87,14 @@ function AppSidebar({ collapsed, onToggle, onNavigate }: Props) {
                       onClick={onNavigate}
                       aria-label={item.label}
                       aria-current={active ? "page" : undefined}
-                      className={`group relative isolate flex h-9 items-center gap-3 rounded-sm text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-emerald-400 ${collapsed ? "justify-center" : "px-2.5"} ${active ? "text-emerald-700" : "text-slate-600 hover:bg-slate-200/60 hover:text-slate-900"}`}
+                      className={`group relative isolate flex h-9 items-center gap-3 rounded-sm text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-1 ${collapsed ? "justify-center" : "px-2.5"} ${active ? "text-white" : "text-slate-600 hover:bg-orange-50 hover:text-orange-700"}`}
                       {...tooltip(item.label)}
                     >
-                      {active && <motion.span layoutId="active" aria-hidden className="absolute inset-0 -z-10 rounded-sm bg-emerald-100" transition={{ type: "spring", stiffness: 420, damping: 32 }} />}
+                      {active && <motion.span layoutId="active" aria-hidden className="absolute inset-0 -z-10 rounded-sm bg-orange-600" transition={{ type: "spring", stiffness: 420, damping: 32 }} />}
                       <Icon size={18} className="flex-shrink-0 transition-transform group-hover:-rotate-12 group-hover:scale-125" />
                       {!collapsed && <span className="truncate">{item.label}</span>}
                       {!collapsed && count > 0 && (
-                        <span className={`ml-auto text-xs ${item.label === "Overdue" ? "font-semibold text-red-600" : active ? "text-emerald-600" : "text-slate-400"}`}>{count}</span>
+                        <span className={`ml-auto text-xs ${active ? "font-semibold text-white" : item.label === "Overdue" ? "font-semibold text-red-600" : "text-slate-400"}`}>{count}</span>
                       )}
                     </Link>
                   </li>

@@ -97,7 +97,7 @@ function TeamBoard({ project, userId, highlight }: Props) {
           <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input className="input !pl-9" type="search" placeholder="Search tasks" aria-label="Search tasks" value={search} onChange={(e) => setSearch(e.target.value)} />
         </label>
-        <button type="button" aria-pressed={onlyMine} onClick={() => setOnlyMine(!onlyMine)} className={`btn-secondary ${onlyMine ? "!border-emerald-200 !bg-emerald-50 !text-emerald-700" : ""}`}>
+        <button type="button" aria-pressed={onlyMine} onClick={() => setOnlyMine(!onlyMine)} className={`btn-secondary ${onlyMine ? "!border-orange-200 !bg-orange-50 !text-orange-700" : ""}`}>
           Only my tasks
         </button>
         <span className="text-sm text-slate-500">{overall.done} of {overall.total} done</span>
@@ -123,7 +123,7 @@ function TeamBoard({ project, userId, highlight }: Props) {
               }}
               onDragLeave={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setOver(null)}
               onDrop={(e) => drop(id, e)}
-              className={`flex min-w-0 flex-col gap-2 rounded border p-2 transition-colors md:w-72 md:flex-shrink-0 ${over === id ? "border-emerald-300 bg-emerald-50" : "border-transparent bg-slate-100/70"}`}
+              className={`flex min-w-0 flex-col gap-2 rounded border p-2 transition-colors md:w-72 md:flex-shrink-0 ${over === id ? "border-orange-300 bg-orange-50" : "border-transparent bg-slate-100/70"}`}
             >
               <header className="flex items-center gap-2.5 px-1 py-1">
                 {person ? (

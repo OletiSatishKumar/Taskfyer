@@ -125,18 +125,18 @@ function Workspace({ projectId, initialView, task }: Props) {
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="hero relative isolate flex-shrink-0 overflow-hidden px-4 pt-4 text-white md:px-8">
+      <div className="hero relative isolate flex-shrink-0 overflow-hidden px-4 pt-4 md:px-8">
         <div className="flex items-center gap-3">
-          <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center bob rounded-sm bg-white/20 text-base font-bold uppercase ring-1 ring-white/30">{project.name.charAt(0)}</span>
+          <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center bob rounded-sm bg-orange-500 text-base font-bold uppercase text-white">{project.name.charAt(0)}</span>
           <div className="min-w-0 flex-1">
             <h1 className="truncate text-xl font-bold">{project.name}</h1>
-            {project.description && <p className="truncate text-sm text-white/90">{project.description}</p>}
+            {project.description && <p className="truncate text-sm text-white/80">{project.description}</p>}
           </div>
           <span className="hidden sm:block"><AvatarStack people={project.members} max={5} /></span>
         </div>
         <nav aria-label="Project" className="mt-3 flex overflow-x-auto sm:gap-1">
           {tabs.map(({ id, label, icon: Icon }) => (
-            <button key={id} type="button" onClick={() => openTab(id)} aria-current={tab === id ? "page" : undefined} className={`-mb-px flex h-10 flex-shrink-0 items-center gap-1.5 border-b-2 px-2.5 text-sm sm:gap-2 sm:px-3 font-medium ${tab === id ? "border-white text-white" : "border-transparent text-white/75 hover:text-white"}`}>
+            <button key={id} type="button" onClick={() => openTab(id)} aria-current={tab === id ? "page" : undefined} className={`-mb-px flex h-10 flex-shrink-0 items-center gap-1.5 border-b-2 px-2.5 text-sm sm:gap-2 sm:px-3 font-medium ${tab === id ? "border-orange-400 text-white" : "border-transparent text-white/70 hover:text-white"}`}>
               <Icon size={15} className="hidden sm:block" /> {label}
               {id === "team" && project.requests.length > 0 && <span className="badge !h-4 bg-amber-500 !px-1.5 text-white">{project.requests.length}</span>}
             </button>

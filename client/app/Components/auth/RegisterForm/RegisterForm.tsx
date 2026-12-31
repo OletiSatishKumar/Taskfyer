@@ -27,7 +27,7 @@ function RegisterForm() {
   if (sentTo) {
     return (
       <div role="status" className="flex flex-col items-center gap-3 text-center">
-        <MailCheck size={40} className="bob text-emerald-600" />
+        <MailCheck size={40} className="bob text-orange-600" />
         <p className="text-sm text-slate-600">
           We sent a verification link to <strong className="break-all">{sentTo}</strong>. Open it, then log in.
         </p>

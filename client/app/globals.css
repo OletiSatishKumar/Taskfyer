@@ -87,8 +87,8 @@ select {
 input:focus,
 textarea:focus,
 select:focus {
-  border-color: #059669;
-  box-shadow: 0 0 0 2px rgb(5 150 105 / 0.25);
+  border-color: #ea580c;
+  box-shadow: 0 0 0 2px rgb(234 88 12 / 0.25);
   outline: none;
 }
 
@@ -106,27 +106,22 @@ select:focus {
   height: 0;
   border-top: 5px solid transparent;
   border-bottom: 5px solid transparent;
-  border-right: 8px solid #1d7aed;
+  border-right: 8px solid #ea580c;
   transform: translateY(-50%);
 }
 
-.brand-gradient {
-  background-color: #0c66e4;
+.brand-fill {
+  background-color: #ea580c;
 }
 
-.text-gradient {
-  color: #0c66e4;
+.text-brand {
+  color: #ea580c;
 }
 
 .wave {
   display: inline-block;
   transform-origin: 70% 70%;
   animation: wave 2.4s ease-in-out infinite;
-}
-
-@keyframes gradient-shift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
 }
 
 @keyframes float {
@@ -155,20 +150,20 @@ select:focus {
 /* design system for the signed-in app and the account pages */
 @layer components {
   .btn {
-    @apply inline-flex h-9 flex-shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-sm px-3.5 text-sm font-medium transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-50;
+    @apply inline-flex h-9 flex-shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-sm px-3.5 text-sm font-medium transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-50;
   }
-  .btn-primary { @apply btn bg-emerald-700 text-white hover:-translate-y-0.5 hover:bg-emerald-800 hover:shadow-lg hover:shadow-emerald-500/30; }
+  .btn-primary { @apply btn bg-orange-600 text-white hover:-translate-y-0.5 hover:bg-orange-700 hover:shadow-lg hover:shadow-orange-500/30; }
   .btn-secondary { @apply btn border border-slate-200 bg-white text-slate-700 hover:bg-slate-50; }
   .btn-ghost { @apply btn text-slate-600 hover:bg-slate-100 hover:text-slate-900; }
   .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
   .btn-icon {
-    @apply inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-sm text-slate-500 transition-all active:scale-90 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 disabled:pointer-events-none disabled:opacity-40;
+    @apply inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-sm text-slate-500 transition-all active:scale-90 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 disabled:pointer-events-none disabled:opacity-40;
   }
   .input {
     @apply h-9 w-full rounded-sm border border-slate-200 bg-white px-3 text-sm font-normal text-slate-900 outline-none placeholder:text-slate-400 hover:border-slate-300;
   }
   textarea.input { @apply h-auto py-2; }
-  .input:focus { border-color: #059669; box-shadow: 0 0 0 3px rgb(5 150 105 / 0.18); }
+  .input:focus { border-color: #ea580c; box-shadow: 0 0 0 3px rgb(234 88 12 / 0.18); }
   .input[aria-invalid="true"] { @apply border-red-400; }
   .label { @apply flex flex-col gap-1.5 text-sm font-medium text-slate-700; }
   .card { @apply rounded border border-slate-200 bg-white; }
@@ -185,7 +180,7 @@ select:focus {
   75% { transform: scale(1.05) rotate(2deg); }
   100% { transform: none; }
 }
-@keyframes glow { 50% { box-shadow: 0 0 0 6px rgb(5 150 105 / 0.35), 0 16px 30px -12px rgb(15 23 42 / 0.3); } }
+@keyframes glow { 50% { box-shadow: 0 0 0 6px rgb(234 88 12 / 0.35), 0 16px 30px -12px rgb(15 23 42 / 0.3); } }
 @keyframes pop { 50% { transform: scale(1.35); } }
 @keyframes burst { from { opacity: 0.9; transform: scale(0.6); } to { opacity: 0; transform: scale(2.8); } }
 @keyframes stamp { from { opacity: 0; transform: rotate(-12deg) scale(2.2); } }
@@ -251,12 +246,8 @@ select:focus {
 .note-fresh { animation: note-slap 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards, glow 1.2s ease 0.7s 2; }
 .hand { font-family: var(--font-hand), cursive; }
 
-/* dashboard and page banners: one flat colour, with a drawn ring and rising bars */
-.hero { background-color: #047857; }
-.hero-slate { background-color: #334155; }
-.hero-amber { background-color: #b45309; }
-.hero-red { background-color: #b91c1c; }
-.hero .btn-primary, .hero .btn-primary:hover { background: #fff; color: #065f46; }
+/* dashboard and page banners, with a drawn ring and rising bars */
+.hero { background-color: #521735; color: #fff; }
 @keyframes ring-draw { from { stroke-dasharray: 0 100; } }
 .ring-draw { animation: ring-draw 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) backwards 0.2s; }
 @keyframes rise-bar { from { transform: scaleY(0); } }
@@ -273,9 +264,15 @@ section.card:hover, form.card:hover { box-shadow: 0 14px 28px -18px rgb(15 23 42
 .auth-page form > :nth-child(4) { animation-delay: 0.36s; }
 .auth-page form > :nth-child(n + 5) { animation-delay: 0.43s; }
 .auth-page .input { @apply h-10 rounded-xl bg-slate-50 px-3.5 text-sm focus:bg-white; }
+.auth-page .input:focus { border-color: #ea580c; box-shadow: 0 0 0 3px rgb(234 88 12 / 0.18); translate: 0 -2px; }
+/* the browser paints filled-in fields pale blue; this covers it */
+.auth-page .input:-webkit-autofill { box-shadow: 0 0 0 40px #fff7ed inset; }
 .auth-page .input.has-icon { @apply pl-10; }
 .auth-page .input[aria-invalid="true"] { @apply border-red-400; }
 .auth-page .btn-primary {
-  @apply h-10 rounded-xl text-sm font-semibold disabled:opacity-50;
-  transition: translate 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  @apply h-10 rounded-xl bg-orange-600 text-sm font-semibold disabled:opacity-50;
+  transition: background-color 0.3s ease, translate 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
 }
+.auth-page .btn-primary:hover { @apply bg-orange-700 shadow-lg shadow-orange-600/30; }
+@keyframes shake { 20%, 60% { translate: -6px 0; } 40%, 80% { translate: 6px 0; } }
+.auth-page .shake { animation: shake 0.4s ease; }

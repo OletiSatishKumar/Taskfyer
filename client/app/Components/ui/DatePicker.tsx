@@ -134,9 +134,9 @@ function DatePicker({ value, onChange, label }: Props) {
                         aria-current={day === today() ? "date" : undefined}
                         className={`mx-auto flex h-9 w-9 cursor-pointer items-center justify-center rounded-full ${
                           chosen
-                            ? "bg-emerald-700 font-semibold text-white"
-                            : `hover:bg-slate-100 ${day === today() ? "font-semibold text-emerald-700" : date.isSame(shown, "month") ? "" : "text-slate-300"}`
-                        } ${day === active && !chosen ? "bg-slate-100 ring-1 ring-inset ring-emerald-400" : ""}`}
+                            ? "bg-orange-600 font-semibold text-white"
+                            : `hover:bg-slate-100 ${day === today() ? "font-semibold text-orange-700" : date.isSame(shown, "month") ? "" : "text-slate-300"}`
+                        } ${day === active && !chosen ? "bg-slate-100 ring-1 ring-inset ring-orange-400" : ""}`}
                         onClick={() => pick(day)}
                       >
                         {date.date()}

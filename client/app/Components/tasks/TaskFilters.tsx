@@ -68,7 +68,7 @@ function TaskFilters({ value, onChange, projects, lockStatus, lockDue, children 
         </label>
         <button type="button" className="btn-secondary" aria-expanded={open} onClick={() => setOpen(!open)}>
           <SlidersHorizontal size={15} /> Filter
-          {picked > 0 && <span className="badge !h-4 bg-emerald-700 !px-1.5 text-white">{picked}</span>}
+          {picked > 0 && <span className="badge !h-4 bg-orange-600 !px-1.5 text-white">{picked}</span>}
         </button>
         <Select className="!w-56" label="Sort by" value={value.sort} onChange={(sort) => set({ sort: sort as SortKey })} options={sortChoices} />
         {children && <div className="ml-auto">{children}</div>}
@@ -86,7 +86,7 @@ function TaskFilters({ value, onChange, projects, lockStatus, lockDue, children 
       {active.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5">
           {active.map((filter) => (
-            <button key={filter.key} type="button" onClick={() => set(filter.clear)} className="badge !h-6 bg-emerald-50 text-emerald-700 hover:bg-emerald-100" aria-label={`Remove filter ${filter.label}`}>
+            <button key={filter.key} type="button" onClick={() => set(filter.clear)} className="badge !h-6 bg-orange-50 text-orange-700 hover:bg-orange-100" aria-label={`Remove filter ${filter.label}`}>
               {filter.label} <X size={12} />
             </button>
           ))}

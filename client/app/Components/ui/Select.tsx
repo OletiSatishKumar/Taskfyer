@@ -125,7 +125,7 @@ function Select({ value, options, onChange, label, className = "", disabled }: P
                     id={`${id}-${i}`}
                     role="option"
                     aria-selected={o.id === value}
-                    className={`flex cursor-pointer items-center justify-between gap-3 rounded-sm px-3 py-1.5 ${i === active ? "bg-slate-100" : ""} ${o.id === value ? "font-medium text-emerald-700" : ""}`}
+                    className={`flex cursor-pointer items-center justify-between gap-3 rounded-sm px-3 py-1.5 ${i === active ? "bg-slate-100" : ""} ${o.id === value ? "font-medium text-orange-700" : ""}`}
                     onMouseMove={() => setActive(i)}
                     onClick={() => pick(i)}
                   >

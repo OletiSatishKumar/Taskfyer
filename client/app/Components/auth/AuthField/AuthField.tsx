@@ -18,8 +18,8 @@ function AuthField({ id, label, error, type = "text", icon: Icon, ...props }: Pr
       <label htmlFor={id} className="text-sm font-medium text-slate-700">
         {label}
       </label>
-      <div className="relative">
-        {Icon && <Icon size={17} aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />}
+      <div className="group relative">
+        {Icon && <Icon size={17} aria-hidden className="transition duration-300 group-focus-within:scale-125 group-focus-within:text-orange-600 pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />}
         <input
           id={id}
           name={id}
@@ -35,7 +35,7 @@ function AuthField({ id, label, error, type = "text", icon: Icon, ...props }: Pr
           </button>
         )}
       </div>
-      {error && <p id={`${id}-error`} role="alert" className="text-xs text-red-600">{error}</p>}
+      {error && <p id={`${id}-error`} role="alert" className="shake text-xs text-red-600">{error}</p>}
     </div>
   );
 }
@@ -44,7 +44,7 @@ export const emailError = (email: string) => (/^\S+@\S+\.\S+$/.test(email) ? "" 
 export const passwordError = (password: string) => (password.length >= 6 ? "" : "Use at least 6 characters.");
 
 export function FormError({ children }: { children: React.ReactNode }) {
-  return children ? <p role="alert" className="rounded-sm bg-red-50 px-3 py-2 text-sm text-red-700">{children}</p> : null;
+  return children ? <p role="alert" className="shake rounded-sm bg-red-50 px-3 py-2 text-sm text-red-700">{children}</p> : null;
 }
 
 export function SubmitButton({ busy, children, ...props }: React.ButtonHTMLAttributes<HTMLButtonElement> & { busy?: boolean }) {
@@ -56,6 +56,6 @@ export function SubmitButton({ busy, children, ...props }: React.ButtonHTMLAttri
   );
 }
 
-export const authLink = "font-semibold text-[#5b4bd5] hover:underline";
+export const authLink = "font-semibold text-orange-700 hover:underline";
 
 export default AuthField;

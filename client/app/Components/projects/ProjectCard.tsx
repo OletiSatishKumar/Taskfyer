@@ -14,7 +14,7 @@ export function ProjectProgress({ tasks }: { tasks: { completed: boolean }[] }) 
         <span className="font-semibold text-slate-700">{percent}%</span>
       </div>
       <div className="h-1.5 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100} aria-label="Project progress">
-        <div className="grow h-full rounded-full bg-emerald-700" style={{ width: `${percent}%` }} />
+        <div className="grow h-full rounded-full bg-orange-600" style={{ width: `${percent}%` }} />
       </div>
     </div>
   );
@@ -29,9 +29,9 @@ function ProjectCard({ project, userId }: { project: TeamProject; userId: string
   const active = lastActivity(project);
 
   return (
-    <Link href={`/projects/view?id=${project._id}`} className="card lift flex min-w-0 flex-col gap-2.5 p-3 hover:border-emerald-300">
+    <Link href={`/projects/view?id=${project._id}`} className="card lift flex min-w-0 flex-col gap-2.5 p-3 hover:border-orange-300">
       <div className="flex items-start gap-3">
-        <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-sm bg-emerald-50 text-base font-bold uppercase text-emerald-600">
+        <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-sm bg-orange-50 text-base font-bold uppercase text-orange-600">
           {project.name.charAt(0)}
         </span>
         <div className="min-w-0 flex-1">

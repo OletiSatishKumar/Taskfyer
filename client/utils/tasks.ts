@@ -6,7 +6,7 @@ export type Priority = "low" | "medium" | "high";
 
 export const statuses: { id: Status; label: string; badge: string; dot: string }[] = [
   { id: "todo", label: "To Do", badge: "bg-slate-100 text-slate-600", dot: "bg-slate-400" },
-  { id: "progress", label: "In Progress", badge: "bg-orange-50 text-orange-700", dot: "bg-orange-500" },
+  { id: "progress", label: "In Progress", badge: "bg-yellow-50 text-yellow-800", dot: "bg-yellow-500" },
   { id: "done", label: "Completed", badge: "bg-emerald-50 text-emerald-700", dot: "bg-emerald-500" },
 ];
 

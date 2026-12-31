@@ -34,7 +34,7 @@ function TaskBoard({ tasks, onAdd }: { tasks: Task[]; onAdd: (status: Status) =>
             }}
             onDragLeave={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setOver(null)}
             onDrop={(e) => drop(column.id, e)}
-            className={`flex min-w-0 flex-col gap-4 rounded border p-3 transition-colors ${over === column.id ? "border-emerald-300 bg-emerald-50" : "border-transparent bg-slate-100/70"}`}
+            className={`flex min-w-0 flex-col gap-4 rounded border p-3 transition-colors ${over === column.id ? "border-orange-300 bg-orange-50" : "border-transparent bg-slate-100/70"}`}
           >
             <header className="flex h-8 items-center gap-2 px-1">
               <span className={`h-2 w-2 rounded-full ${column.dot}`} />

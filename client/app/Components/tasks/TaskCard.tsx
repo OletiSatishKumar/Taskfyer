@@ -50,7 +50,7 @@ function TaskCard({ task, highlight, draggable = true, square, index = 0 }: Prop
       }}
       onClick={() => edit(task)}
       style={{ "--tilt": `${tiltOf(task._id)}deg`, "--delay": fresh ? "0s" : `${Math.min(index, 12) * 0.05}s` } as React.CSSProperties}
-      className={`note group flex cursor-pointer flex-col text-slate-900 ${paper[task.priority] ?? paper.low} ${square ? "aspect-[4/3] min-w-0 p-3 pt-4" : "p-3 pt-4"} ${fresh ? "note-fresh" : ""} ${highlight ? "ring-2 ring-emerald-500" : ""}`}
+      className={`note group flex cursor-pointer flex-col text-slate-900 ${paper[task.priority] ?? paper.low} ${square ? "aspect-[4/3] min-w-0 p-3 pt-4" : "p-3 pt-4"} ${fresh ? "note-fresh" : ""} ${highlight ? "ring-2 ring-orange-500" : ""}`}
     >
       <div className="flex items-start gap-2.5">
         <TaskCheck task={task} />

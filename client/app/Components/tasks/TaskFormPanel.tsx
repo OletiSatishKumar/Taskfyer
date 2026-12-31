@@ -138,7 +138,7 @@ function Panel({ source }: { source: any }) {
             </label>
             <div className="flex flex-wrap gap-1.5">
               {quick.map((choice) => (
-                <button key={choice.label} type="button" aria-pressed={values.dueDate === choice.value} onClick={() => set({ dueDate: choice.value })} className={`h-7 rounded-full border px-3 text-xs font-medium ${values.dueDate === choice.value ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-slate-200 text-slate-600 hover:bg-slate-50"}`}>
+                <button key={choice.label} type="button" aria-pressed={values.dueDate === choice.value} onClick={() => set({ dueDate: choice.value })} className={`h-7 rounded-full border px-3 text-xs font-medium ${values.dueDate === choice.value ? "border-orange-200 bg-orange-50 text-orange-700" : "border-slate-200 text-slate-600 hover:bg-slate-50"}`}>
                   {choice.label}
                 </button>
               ))}

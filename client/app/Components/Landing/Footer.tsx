@@ -31,10 +31,10 @@ const social = [
 
 function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-[#14122e] text-white/70">
+    <footer className="relative overflow-hidden border-t border-orange-100 bg-orange-50 text-zinc-600">
       <motion.span
         aria-hidden
-        className="brand-gradient absolute inset-x-0 top-0 h-1"
+        className="brand-fill absolute inset-x-0 top-0 h-1"
         initial={{ scaleX: 0 }}
         whileInView={{ scaleX: 1 }}
         viewport={{ once: true }}
@@ -51,7 +51,7 @@ function Footer() {
             <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white p-1.5">
               <Image src="/logo.png" width={48} height={48} alt="" />
             </span>
-            <span className="text-2xl font-bold text-white">Taskfyer</span>
+            <span className="text-2xl font-bold text-zinc-900">Taskfyer</span>
           </div>
           <p className="mt-4 max-w-sm">
             A task manager for you and your team. Keep your to-dos, deadlines and projects in one
@@ -61,11 +61,11 @@ function Footer() {
 
         {columns.map((column) => (
           <div key={column.title}>
-            <h3 className="mb-4 font-bold text-white">{column.title}</h3>
+            <h3 className="mb-4 font-bold text-zinc-900">{column.title}</h3>
             <ul className="flex flex-col gap-3">
               {column.links.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="inline-block transition hover:translate-x-1 hover:text-white">
+                  <Link href={link.href} className="inline-block transition hover:translate-x-1 hover:text-orange-700">
                     {link.label}
                   </Link>
                 </li>
@@ -75,7 +75,7 @@ function Footer() {
         ))}
 
         <div>
-          <h3 className="mb-4 font-bold text-white">Connect</h3>
+          <h3 className="mb-4 font-bold text-zinc-900">Connect</h3>
           <div className="flex gap-3">
             {social.map((item) => (
               <a
@@ -84,7 +84,7 @@ function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={item.label}
-                className="flex h-12 w-12 items-center justify-center rounded-full border border-white/15 text-xl text-white transition hover:-translate-y-1 hover:border-transparent hover:bg-[#0c66e4]"
+                className="flex h-12 w-12 items-center justify-center rounded-full border border-orange-200 bg-white text-xl text-orange-600 transition hover:-translate-y-1 hover:border-transparent hover:bg-orange-600 hover:text-white"
               >
                 {item.icon}
               </a>
@@ -93,7 +93,7 @@ function Footer() {
         </div>
       </motion.div>
 
-      <p className="border-t border-white/10 px-5 lg:px-12 py-6 text-center text-sm text-white/50">
+      <p className="border-t border-orange-100 px-5 lg:px-12 py-6 text-center text-sm text-zinc-500">
         © {new Date().getFullYear()} Taskfyer. All rights reserved.
       </p>
     </footer>

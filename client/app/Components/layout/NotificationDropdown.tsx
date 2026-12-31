@@ -70,7 +70,7 @@ function NotificationDropdown() {
             <div className="flex h-11 flex-shrink-0 items-center justify-between border-b border-slate-100 px-4">
               <p className="section-title">Notifications</p>
               {unread > 0 && (
-                <button type="button" className="text-xs font-medium text-emerald-600 hover:underline" onClick={() => read("read")}>
+                <button type="button" className="text-xs font-medium text-orange-600 hover:underline" onClick={() => read("read")}>
                   Mark all read
                 </button>
               )}
@@ -79,15 +79,15 @@ function NotificationDropdown() {
               {loading && <div className="flex flex-col gap-2 p-4"><Skeleton className="h-10" /><Skeleton className="h-10" /></div>}
               {!loading && items.length === 0 && <EmptyState icon={BellOff} title="No notifications" text="Invites, mentions and assignments show up here." />}
               {items.map((item) => (
-                <button key={item._id} type="button" onClick={() => visit(item)} className={`flex w-full items-start gap-3 border-b border-slate-50 px-4 py-3 text-left last:border-0 hover:bg-slate-50 ${item.read ? "" : "bg-emerald-50/60"}`}>
-                  <span className={`mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full ${item.read ? "bg-slate-100 text-slate-400" : "bg-emerald-100 text-emerald-600"}`}>
+                <button key={item._id} type="button" onClick={() => visit(item)} className={`flex w-full items-start gap-3 border-b border-slate-50 px-4 py-3 text-left last:border-0 hover:bg-slate-50 ${item.read ? "" : "bg-orange-50/60"}`}>
+                  <span className={`mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full ${item.read ? "bg-slate-100 text-slate-400" : "bg-orange-100 text-orange-600"}`}>
                     <FolderKanban size={15} />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className={`block break-words text-sm ${item.read ? "text-slate-500" : "font-medium text-slate-900"}`}>{item.text}</span>
                     <span className="block text-xs text-slate-400">{moment(item.updatedAt).fromNow()}</span>
                   </span>
-                  {!item.read && <span aria-label="Unread" className="mt-2 h-2 w-2 flex-shrink-0 rounded-full bg-emerald-700" />}
+                  {!item.read && <span aria-label="Unread" className="mt-2 h-2 w-2 flex-shrink-0 rounded-full bg-orange-600" />}
                 </button>
               ))}
             </div>

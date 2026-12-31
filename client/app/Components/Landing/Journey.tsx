@@ -10,7 +10,7 @@ const stations = [
   { icon: UserCheck, label: "Assigned", note: "Owner picked", x: 62.5, y: 62 },
   { icon: Check, label: "Done", note: "Completed!", x: 87.5, y: 34 },
 ];
-const colors = ["#0c66e4", "#1d7aed", "#e86ca8", "#f59e0b"];
+const colors = ["#ea580c", "#f97316", "#c2410c", "#f59e0b"];
 
 // one sample task travelling from added to done
 function Journey() {
@@ -20,11 +20,11 @@ function Journey() {
   return (
     <div aria-hidden className="relative mx-auto h-[24rem] w-full max-w-[84rem]">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
-        <path d="M12.5 62C25 62 25 34 37.5 34S50 62 62.5 62S75 34 87.5 34" fill="none" stroke="#e5e2fb" strokeWidth="6" vectorEffect="non-scaling-stroke" />
+        <path d="M12.5 62C25 62 25 34 37.5 34S50 62 62.5 62S75 34 87.5 34" fill="none" stroke="#ffedd5" strokeWidth="6" vectorEffect="non-scaling-stroke" />
         <motion.path
           d="M12.5 62C25 62 25 34 37.5 34S50 62 62.5 62S75 34 87.5 34"
           fill="none"
-          stroke="#0c66e4"
+          stroke="#ea580c"
           strokeWidth="2"
           strokeDasharray="6 8"
           vectorEffect="non-scaling-stroke"
@@ -38,7 +38,7 @@ function Journey() {
           <motion.span
             animate={{ scale: i === step ? 1.3 : 1 }}
             className={`flex h-14 w-14 items-center justify-center rounded-full border-4 border-white shadow-lg transition-colors duration-500 ${
-              i <= step ? "brand-gradient text-white" : "bg-white text-gray-400"
+              i <= step ? "brand-fill text-white" : "bg-white text-gray-400"
             }`}
           >
             <Icon size={22} />
@@ -55,7 +55,7 @@ function Journey() {
       >
         <div className="absolute bottom-12 left-0 -translate-x-1/2 rounded-2xl border border-gray-100 bg-white p-3 text-center shadow-2xl md:w-48">
           <p className={`text-xs font-bold md:text-base ${done ? "text-gray-400 line-through" : "text-gray-900"}`}>Launch website</p>
-          <p className="mt-1 text-xs font-semibold text-[#0055cc] md:text-sm">{stations[step].note}</p>
+          <p className="mt-1 text-xs font-semibold text-[#c2410c] md:text-sm">{stations[step].note}</p>
         </div>
         {done &&
           Array.from({ length: 18 }, (_, i) => (

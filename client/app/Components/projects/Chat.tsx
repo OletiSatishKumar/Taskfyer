@@ -35,7 +35,7 @@ const fileSize = (bytes: number) =>
 // "@name" stands out
 const withMentions = (text: string) =>
   text.split(/(@[^\s@.,!?;:]+)/).map((part, i) =>
-    i % 2 ? <span key={i} className="rounded bg-emerald-50 px-0.5 font-medium text-emerald-700">{part}</span> : part
+    i % 2 ? <span key={i} className="rounded bg-orange-50 px-0.5 font-medium text-orange-700">{part}</span> : part
   );
 
 function Chat({ project, channel, title, onBack }: Props) {
@@ -132,8 +132,8 @@ function Chat({ project, channel, title, onBack }: Props) {
       );
     }
     return (
-      <a href={href} className="card mt-1 flex w-fit max-w-full items-center gap-3 px-3 py-2 hover:border-emerald-300">
-        <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-sm bg-emerald-50 text-emerald-600"><FileText size={16} /></span>
+      <a href={href} className="card mt-1 flex w-fit max-w-full items-center gap-3 px-3 py-2 hover:border-orange-300">
+        <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-sm bg-orange-50 text-orange-600"><FileText size={16} /></span>
         <span className="min-w-0">
           <span className="block truncate text-sm font-medium text-slate-800">{file.name}</span>
           <span className="block text-xs text-slate-400">{fileSize(file.size)}</span>
@@ -190,7 +190,7 @@ function Chat({ project, channel, title, onBack }: Props) {
                   {message.text && <p className="whitespace-pre-wrap break-words text-sm text-slate-700">{withMentions(message.text)}</p>}
                   {message.file?.name && attachment(message)}
                   {message.task && (
-                    <span className={`badge mt-1 !h-auto max-w-full !whitespace-normal py-0.5 ${message.task.completed ? "bg-emerald-50 text-emerald-700" : "bg-emerald-50 text-emerald-700"}`}>
+                    <span className={`badge mt-1 !h-auto max-w-full !whitespace-normal py-0.5 ${message.task.completed ? "bg-emerald-50 text-emerald-700" : "bg-orange-50 text-orange-700"}`}>
                       <CheckCircle2 size={12} className="flex-shrink-0" />
                       {message.task.completed ? "Done" : "Task"}: {message.task.title}
                     </span>
@@ -214,7 +214,7 @@ function Chat({ project, channel, title, onBack }: Props) {
       </div>
 
       <form className="flex-shrink-0 border-t border-slate-200 p-3" onSubmit={send}>
-        <div className="rounded border border-slate-200 focus-within:border-emerald-400 focus-within:ring-2 focus-within:ring-emerald-100">
+        <div className="rounded border border-slate-200 focus-within:border-orange-400 focus-within:ring-2 focus-within:ring-orange-100">
           <textarea
             className="block max-h-32 w-full resize-none rounded border-0 bg-transparent px-3 pt-2.5 text-sm focus:shadow-none"
             rows={1}

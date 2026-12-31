@@ -30,7 +30,7 @@ function CountUp({ value }: { value: number }) {
 const tones = {
   indigo: { tile: "bg-zinc-800", bar: "bg-zinc-800" },
   slate: { tile: "bg-slate-500", bar: "bg-slate-500" },
-  blue: { tile: "bg-amber-600", bar: "bg-amber-500" },
+  blue: { tile: "bg-yellow-500", bar: "bg-yellow-500" },
   emerald: { tile: "bg-emerald-600", bar: "bg-emerald-500" },
   red: { tile: "bg-red-600", bar: "bg-red-500" },
 };
@@ -57,11 +57,11 @@ function Panel({ title, icon: Icon, href, children }: { title: string; icon: Luc
   return (
     <section className="card flex min-w-0 flex-col overflow-hidden transition-shadow duration-300 hover:shadow-lg hover:shadow-slate-200/70">
       <header className="flex h-12 flex-shrink-0 items-center gap-2.5 border-b border-slate-100 px-4">
-        <span className="flex h-7 w-7 items-center justify-center rounded-sm bg-emerald-50 text-emerald-600">
+        <span className="flex h-7 w-7 items-center justify-center rounded-sm bg-orange-50 text-orange-600">
           <Icon size={15} />
         </span>
         <h2 className="section-title mr-auto">{title}</h2>
-        {href && <Link href={href} className="text-xs font-medium text-emerald-600 hover:underline">View all</Link>}
+        {href && <Link href={href} className="text-xs font-medium text-orange-600 hover:underline">View all</Link>}
       </header>
       {children}
     </section>
@@ -71,25 +71,25 @@ function Panel({ title, icon: Icon, href, children }: { title: string; icon: Luc
 // the greeting, with the share of finished tasks drawn as a ring
 function Hero({ title, note, percent, onAdd }: { title: string; note: string; percent: number; onAdd: () => void }) {
   return (
-    <div className="hero relative isolate mb-4 flex flex-wrap items-center justify-between gap-5 overflow-hidden rounded-lg p-5 text-white md:p-7">
+    <div className="hero relative isolate mb-4 flex flex-wrap items-center justify-between gap-5 overflow-hidden rounded-lg p-5 md:p-7">
       <div className="min-w-0 flex-1 basis-64">
-        <p className="text-xs font-semibold uppercase tracking-wider text-white/90">{moment().format("dddd, D MMMM YYYY")}</p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-orange-300">{moment().format("dddd, D MMMM YYYY")}</p>
         <h1 className="mt-2 break-words text-3xl font-bold tracking-tight">
           {title} <span aria-hidden className="wave">👋</span>
         </h1>
-        <p className="mt-1 text-sm text-white/90">{note}</p>
-        <button type="button" className="btn mt-4 bg-white text-emerald-700 shadow-lg hover:-translate-y-0.5" onClick={onAdd}>
+        <p className="mt-1 text-sm text-white/80">{note}</p>
+        <button type="button" className="btn-primary mt-4" onClick={onAdd}>
           <Plus size={16} /> Add task
         </button>
       </div>
       <div className="relative h-32 w-32 flex-shrink-0" role="img" aria-label={`${percent}% of tasks completed`}>
         <svg viewBox="0 0 36 36" className="h-full w-full -rotate-90">
-          <circle cx="18" cy="18" r="15.5" fill="none" stroke="rgb(255 255 255 / 0.25)" strokeWidth="3" />
-          <circle cx="18" cy="18" r="15.5" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" pathLength={100} strokeDasharray={`${percent} 100`} opacity={percent ? 1 : 0} className="ring-draw transition-all duration-1000" />
+          <circle cx="18" cy="18" r="15.5" fill="none" stroke="rgb(255 255 255 / 0.18)" strokeWidth="3" />
+          <circle cx="18" cy="18" r="15.5" fill="none" stroke="#fb923c" strokeWidth="3" strokeLinecap="round" pathLength={100} strokeDasharray={`${percent} 100`} opacity={percent ? 1 : 0} className="ring-draw transition-all duration-1000" />
         </svg>
         <span className="absolute inset-0 flex flex-col items-center justify-center">
           <span className="text-2xl font-bold tabular-nums"><CountUp value={percent} />%</span>
-          <span className="text-xs text-white/90">completed</span>
+          <span className="text-xs text-white/80">completed</span>
         </span>
       </div>
     </div>
@@ -110,9 +110,9 @@ function Week({ done }: { done: Task[] }) {
         <li key={day} className="flex flex-1 flex-col items-center gap-1.5" aria-label={`${moment(day, DAY).format("dddd")}: ${count} completed`}>
           <span aria-hidden className="text-xs tabular-nums text-slate-500">{count}</span>
           <span aria-hidden className="flex w-full flex-1 items-end overflow-hidden rounded-sm bg-slate-100">
-            <span className="rise-bar block w-full rounded-t-sm bg-emerald-600" style={{ height: `${(count / most) * 100}%`, animationDelay: `${0.3 + i * 0.07}s` }} />
+            <span className="rise-bar block w-full rounded-t-sm bg-orange-600" style={{ height: `${(count / most) * 100}%`, animationDelay: `${0.3 + i * 0.07}s` }} />
           </span>
-          <span aria-hidden className={`text-xs ${i === 6 ? "font-bold text-emerald-600" : "text-slate-400"}`}>{name}</span>
+          <span aria-hidden className={`text-xs ${i === 6 ? "font-bold text-orange-600" : "text-slate-400"}`}>{name}</span>
         </li>
       ))}
     </ul>

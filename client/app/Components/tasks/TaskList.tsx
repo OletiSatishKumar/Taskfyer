@@ -20,7 +20,7 @@ function TaskList({ tasks, onAdd, empty }: { tasks: Task[]; onAdd?: () => void; 
           ))}
         </AnimatePresence>
         {onAdd && (
-          <button type="button" onClick={onAdd} className="lift flex aspect-[4/3] flex-col items-center justify-center gap-2 rounded border border-dashed border-slate-300 text-sm font-medium text-slate-500 hover:border-emerald-400 hover:text-emerald-600">
+          <button type="button" onClick={onAdd} className="lift flex aspect-[4/3] flex-col items-center justify-center gap-2 rounded border border-dashed border-slate-300 text-sm font-medium text-slate-500 hover:border-orange-400 hover:text-orange-600">
             <Plus size={18} />
             Add task
           </button>

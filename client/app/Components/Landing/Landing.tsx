@@ -38,7 +38,7 @@ function Landing() {
 
   return (
     <div ref={scroller} className="h-full w-full overflow-auto scroll-smooth bg-white">
-      <motion.div className="brand-gradient fixed left-0 top-0 z-30 h-1 w-full origin-left" style={{ scaleX: progress }} />
+      <motion.div className="brand-fill fixed left-0 top-0 z-30 h-1 w-full origin-left" style={{ scaleX: progress }} />
       <nav className="sticky top-0 z-20 border-b border-gray-100 bg-white/85 backdrop-blur">
         <div className="mx-auto flex max-w-[90rem] items-center justify-between gap-4 px-5 lg:px-12 py-3">
           <Link href="/" className="flex items-center gap-2 text-xl font-bold text-gray-900">
@@ -46,13 +46,13 @@ function Landing() {
             Taskfyer
           </Link>
           <div className="hidden gap-8 font-medium text-gray-600 md:flex">
-            <a href="#features" className="hover:text-[#0055cc]">Features</a>
-            <a href="#how" className="hover:text-[#0055cc]">How it works</a>
-            <a href="#who" className="hover:text-[#0055cc]">Who it&apos;s for</a>
+            <a href="#features" className="hover:text-[#c2410c]">Features</a>
+            <a href="#how" className="hover:text-[#c2410c]">How it works</a>
+            <a href="#who" className="hover:text-[#c2410c]">Who it&apos;s for</a>
           </div>
           <div className="flex items-center gap-4">
-            <Link href="/login" className="font-semibold text-gray-700 hover:text-[#0055cc]">Log in</Link>
-            <Link href="/register" className="brand-gradient rounded-full px-5 py-2 font-semibold text-white">
+            <Link href="/login" className="font-semibold text-gray-700 hover:text-[#c2410c]">Log in</Link>
+            <Link href="/register" className="brand-fill rounded-full px-5 py-2 font-semibold text-white">
               Sign up
             </Link>
           </div>
@@ -96,7 +96,7 @@ function Landing() {
             whileHover={{ y: -4 }}
             onClick={() => scroller.current?.scrollTo({ top: 0, behavior: "smooth" })}
             aria-label="Back to top"
-            className="brand-gradient fixed bottom-6 right-6 z-30 flex h-14 w-14 items-center justify-center rounded-full text-white shadow-xl"
+            className="brand-fill fixed bottom-6 right-6 z-30 flex h-14 w-14 items-center justify-center rounded-full text-white shadow-xl"
           >
             <ArrowUp size={22} />
           </motion.button>

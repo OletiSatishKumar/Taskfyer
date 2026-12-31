@@ -24,7 +24,7 @@ function SignUp() {
           {value}
         </p>
       ))}
-      <motion.p animate={{ scale: tick > 36 && tick < 41 ? 0.94 : 1 }} className="brand-gradient mt-1 rounded-xl py-2 text-center text-sm font-bold text-white">
+      <motion.p animate={{ scale: tick > 36 && tick < 41 ? 0.94 : 1 }} className="brand-fill mt-1 rounded-xl py-2 text-center text-sm font-bold text-white">
         {tick > 40 ? "Account created ✓" : "Create account"}
       </motion.p>
     </div>
@@ -36,9 +36,9 @@ function AddTask() {
   const title = "Prepare the demo";
   return (
     <div className="flex flex-col gap-3">
-      <p className="flex h-11 items-center rounded-xl border-2 border-[#0c66e4]/40 bg-white px-3 text-sm text-gray-700">
+      <p className="flex h-11 items-center rounded-xl border-2 border-[#ea580c]/40 bg-white px-3 text-sm text-gray-700">
         {tick < 24 ? typed(title, tick, 2) : ""}
-        <motion.span animate={{ opacity: [1, 0, 1] }} transition={{ duration: 0.8, repeat: Infinity }} className="ml-0.5 h-4 w-0.5 bg-[#0c66e4]" />
+        <motion.span animate={{ opacity: [1, 0, 1] }} transition={{ duration: 0.8, repeat: Infinity }} className="ml-0.5 h-4 w-0.5 bg-[#ea580c]" />
       </p>
       <div className="flex gap-2">
         {["Low", "Medium", "High"].map((level) => (
@@ -71,7 +71,7 @@ function Invite() {
     <div className="flex flex-col gap-3">
       <div className="flex items-center gap-2 rounded-xl bg-white p-2 pl-3 text-sm text-gray-400">
         <span className="min-w-0 flex-1 truncate">taskfyer/join/a8f3…</span>
-        <motion.span animate={{ scale: tick === 1 ? 0.9 : 1 }} className="brand-gradient flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold text-white">
+        <motion.span animate={{ scale: tick === 1 ? 0.9 : 1 }} className="brand-fill flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold text-white">
           {tick >= 1 ? <Check size={14} /> : <Copy size={14} />}
           {tick >= 1 ? "Copied" : "Copy"}
         </motion.span>
@@ -80,9 +80,9 @@ function Invite() {
         <AnimatePresence>
           {tick >= 2 && (
             <motion.div initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} className="flex items-center gap-3 rounded-xl bg-white p-3 shadow-md">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1d7aed] text-sm font-bold text-white">S</span>
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f97316] text-sm font-bold text-white">S</span>
               <span className="flex-1 text-sm font-semibold text-gray-700">{tick >= 3 ? "Sam joined" : "Sam wants to join"}</span>
-              <motion.span animate={{ scale: tick === 3 ? [1, 1.3, 1] : 1 }} className={`rounded-lg px-3 py-1 text-xs font-bold ${tick >= 3 ? "bg-emerald-100 text-emerald-700" : "brand-gradient text-white"}`}>
+              <motion.span animate={{ scale: tick === 3 ? [1, 1.3, 1] : 1 }} className={`rounded-lg px-3 py-1 text-xs font-bold ${tick >= 3 ? "bg-emerald-100 text-emerald-700" : "brand-fill text-white"}`}>
                 {tick >= 3 ? "Member" : "Approve"}
               </motion.span>
             </motion.div>
@@ -100,14 +100,14 @@ function Finish() {
     <div className="flex flex-col gap-2">
       {["Write the plan", "Build the page", "Share with team"].map((name, i) => (
         <p key={name} className="flex items-center gap-3 rounded-xl bg-white px-3 py-2 text-sm font-medium">
-          <motion.span animate={{ scale: i < done ? [1, 1.4, 1] : 1 }} className={`flex h-5 w-5 items-center justify-center rounded-full border-2 ${i < done ? "border-transparent bg-[#1d7aed] text-white" : "border-gray-300"}`}>
+          <motion.span animate={{ scale: i < done ? [1, 1.4, 1] : 1 }} className={`flex h-5 w-5 items-center justify-center rounded-full border-2 ${i < done ? "border-transparent bg-[#f97316] text-white" : "border-gray-300"}`}>
             {i < done && <Check size={12} />}
           </motion.span>
           <span className={i < done ? "text-gray-400 line-through" : "text-gray-700"}>{name}</span>
         </p>
       ))}
       <div className="mt-2 h-3 overflow-hidden rounded-full bg-white">
-        <motion.div className="brand-gradient h-full rounded-full" animate={{ width: `${(percent / 3) * 100}%` }} />
+        <motion.div className="brand-fill h-full rounded-full" animate={{ width: `${(percent / 3) * 100}%` }} />
       </div>
     </div>
   );
@@ -131,21 +131,21 @@ function Steps() {
             {i < steps.length - 1 && (
               <motion.span
                 aria-hidden
-                className="brand-gradient absolute bottom-0 left-[1.35rem] top-1/2 w-1 origin-top rounded-full md:left-1/2 md:-ml-0.5"
+                className="brand-fill absolute bottom-0 left-[1.35rem] top-1/2 w-1 origin-top rounded-full md:left-1/2 md:-ml-0.5"
                 initial={{ scaleY: 0 }}
                 whileInView={{ scaleY: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.9, delay: 0.3 }}
               />
             )}
-            {i > 0 && <span aria-hidden className="brand-gradient absolute left-[1.35rem] top-0 h-1/2 w-1 md:left-1/2 md:-ml-0.5" />}
+            {i > 0 && <span aria-hidden className="brand-fill absolute left-[1.35rem] top-0 h-1/2 w-1 md:left-1/2 md:-ml-0.5" />}
 
             <motion.span
               initial={{ scale: 0, rotate: -180 }}
               whileInView={{ scale: 1, rotate: 0 }}
               viewport={{ once: true }}
               transition={{ type: "spring", stiffness: 160, damping: 14 }}
-              className="brand-gradient absolute left-0 top-1/2 z-10 -mt-6 flex h-12 w-12 items-center justify-center rounded-full border-4 border-gray-50 text-lg font-extrabold text-white shadow-lg md:left-1/2 md:-ml-6"
+              className="brand-fill absolute left-0 top-1/2 z-10 -mt-6 flex h-12 w-12 items-center justify-center rounded-full border-4 border-gray-50 text-lg font-extrabold text-white shadow-lg md:left-1/2 md:-ml-6"
             >
               {i + 1}
             </motion.span>
@@ -168,7 +168,7 @@ function Steps() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ type: "spring", stiffness: 90, damping: 16, delay: 0.1 }}
               whileHover={{ y: -8 }}
-              className="w-full max-w-xl justify-self-center rounded-3xl border border-white bg-gradient-to-br from-[#f3f1ff] to-[#eefaf9] p-5 shadow-xl shadow-[#0c66e4]/10"
+              className="w-full max-w-xl justify-self-center rounded-3xl border border-white bg-[#fff7ed] p-5 shadow-xl shadow-[#ea580c]/10"
             >
               <Demo />
             </motion.div>

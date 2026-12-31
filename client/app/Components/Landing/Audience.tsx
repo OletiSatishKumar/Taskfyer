@@ -12,7 +12,7 @@ function Study() {
     <ul className="flex w-full flex-col gap-2">
       {["Maths assignment", "Exam revision", "Group project"].map((name, i) => (
         <li key={name} className="flex items-center gap-3 rounded-xl bg-white px-3 py-2 text-sm font-medium shadow-sm">
-          <motion.span animate={{ scale: i < done ? [1, 1.4, 1] : 1 }} className={`flex h-5 w-5 items-center justify-center rounded-full border-2 ${i < done ? "border-transparent bg-[#0c66e4] text-white" : "border-gray-300"}`}>
+          <motion.span animate={{ scale: i < done ? [1, 1.4, 1] : 1 }} className={`flex h-5 w-5 items-center justify-center rounded-full border-2 ${i < done ? "border-transparent bg-[#ea580c] text-white" : "border-gray-300"}`}>
             {i < done && <Check size={12} />}
           </motion.span>
           <span className={i < done ? "text-gray-400 line-through" : "text-gray-700"}>{name}</span>
@@ -32,7 +32,7 @@ function Day() {
   const now = useTick(day.length, 1500);
   return (
     <div className="relative w-full">
-      <motion.span className="brand-gradient absolute left-0 right-0 h-11 rounded-xl shadow-lg" animate={{ top: now * 52 }} transition={{ type: "spring", stiffness: 200, damping: 22 }} />
+      <motion.span className="brand-fill absolute left-0 right-0 h-11 rounded-xl shadow-lg" animate={{ top: now * 52 }} transition={{ type: "spring", stiffness: 200, damping: 22 }} />
       <ul className="relative flex flex-col gap-2">
         {day.map((item, i) => (
           <li key={item.time} className={`flex h-11 items-center gap-4 px-4 text-sm font-semibold transition-colors ${i === now ? "text-white" : "text-gray-600"}`}>
@@ -47,7 +47,7 @@ function Day() {
 
 const team = [
   { initial: "A", color: "bg-rose-500", x: 50, y: 18 },
-  { initial: "B", color: "bg-[#1d7aed]", x: 18, y: 80 },
+  { initial: "B", color: "bg-[#f97316]", x: 18, y: 80 },
   { initial: "C", color: "bg-amber-500", x: 82, y: 80 },
 ];
 
@@ -56,7 +56,7 @@ function Team() {
   return (
     <div className="relative h-36 w-full">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
-        <path d="M50 18L18 80H82Z" fill="none" stroke="#0c66e4" strokeOpacity="0.35" strokeDasharray="5 6" vectorEffect="non-scaling-stroke" />
+        <path d="M50 18L18 80H82Z" fill="none" stroke="#ea580c" strokeOpacity="0.35" strokeDasharray="5 6" vectorEffect="non-scaling-stroke" />
       </svg>
       {team.map((person, i) => (
         <motion.span
@@ -81,9 +81,9 @@ function Team() {
 }
 
 const groups = [
-  { title: "Students", text: "Keep assignments, exam prep and group work in one place.", icon: GraduationCap, Scene: Study, color: "from-[#0c66e4] to-[#a78bfa]", tint: "bg-[#f3f1ff]" },
-  { title: "Professionals", text: "Plan your day and see at a glance what is running late.", icon: Briefcase, Scene: Day, color: "from-[#1d7aed] to-[#5eead4]", tint: "bg-[#eefaf9]" },
-  { title: "Small teams", text: "Know who is doing what without long status meetings.", icon: Users, Scene: Team, color: "from-[#e86ca8] to-[#fbbf24]", tint: "bg-[#fff3f6]" },
+  { title: "Students", text: "Keep assignments, exam prep and group work in one place.", icon: GraduationCap, Scene: Study, color: "bg-[#ea580c]", tint: "bg-[#fff7ed]" },
+  { title: "Professionals", text: "Plan your day and see at a glance what is running late.", icon: Briefcase, Scene: Day, color: "bg-[#c2410c]", tint: "bg-[#fff7ed]" },
+  { title: "Small teams", text: "Know who is doing what without long status meetings.", icon: Users, Scene: Team, color: "bg-[#f97316]", tint: "bg-[#fffbeb]" },
 ];
 
 function Audience() {
@@ -103,7 +103,7 @@ function Audience() {
             <Scene />
           </div>
           <div className="relative p-7 pt-10">
-            <span className={`absolute -top-7 left-7 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-lg transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110 ${color}`}>
+            <span className={`absolute -top-7 left-7 flex h-14 w-14 items-center justify-center rounded-2xl text-white shadow-lg transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110 ${color}`}>
               <Icon size={26} />
             </span>
             <h3 className="text-2xl font-bold text-gray-900">{title}</h3>
