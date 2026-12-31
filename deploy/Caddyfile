@@ -1,0 +1,9 @@
+# Caddy gets and renews the HTTPS certificate for a real domain by itself.
+{$DOMAIN} {
+	handle /api/* {
+		reverse_proxy backend:8000
+	}
+	handle {
+		reverse_proxy web:3000
+	}
+}

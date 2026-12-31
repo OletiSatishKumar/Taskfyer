@@ -2,6 +2,7 @@ import express from "express";
 import {
   createTask,
   deleteTask,
+  deleteAllTasks,
   getTask,
   getTasks,
   updateTask,
@@ -15,5 +16,6 @@ router.get("/tasks", protect, getTasks);
 router.get("/task/:id", protect, getTask);
 router.patch("/task/:id", protect, updateTask);
 router.delete("/task/:id", protect, deleteTask);
+router.delete("/tasks", protect, deleteAllTasks);
 
 export default router;

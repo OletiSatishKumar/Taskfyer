@@ -4,16 +4,16 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 const useRedirect = (redirect: string) => {
-  const { user, loading } = useUserContext();
+  const { user, authChecked } = useUserContext();
   const router = useRouter();
 
   useEffect(() => {
-    if (!user || !user.email) {
+    if (authChecked && (!user || !user.email)) {
       router.push(redirect);
     }
 
     // watch for changes to user, redirect, router
-  }, [user, redirect, router]);
+  }, [user, authChecked, redirect, router]);
 };
 
 export default useRedirect;

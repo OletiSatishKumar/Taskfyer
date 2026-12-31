@@ -1,10 +1,13 @@
 import express from "express";
+import mongoose from "mongoose";
 import dotenv from "dotenv";
 import cors from "cors";
 import connect from "./src/db/connect.js";
 import cookieParser from "cookie-parser";
 import fs from "node:fs";
 import errorHandler from "./src/helpers/errorhandler.js";
+import originGuard from "./src/middleware/originGuard.js";
+import { startEvents } from "./src/helpers/events.js";
 
 dotenv.config();
 
@@ -19,6 +22,7 @@ app.use(
     credentials: true,
   })
 );
+app.use(originGuard);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
@@ -43,6 +47,14 @@ routeFiles.forEach((file) => {
 const server = async () => {
   try {
     await connect();
+
+    // task titles used to be unique across all users; remove that old index
+    await mongoose.connection
+      .collection("tasks")
+      .dropIndex("title_1")
+      .catch(() => {}); // already gone
+
+    await startEvents();
 
     app.listen(port, () => {
       console.log(`Server is running on port ${port}`);

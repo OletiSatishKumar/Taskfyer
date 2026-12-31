@@ -1,33 +1,28 @@
 "use client";
+import { SubmitButton } from "@/app/Components/auth/AuthField/AuthField";
+import AuthShell from "@/app/Components/auth/AuthShell/AuthShell";
 import { useUserContext } from "@/context/userContext";
-import React from "react";
+import React, { useState } from "react";
 
-interface Props {
-  params: {
-    verificationToken: string;
-  };
-}
-
-function page({ params }: Props) {
-  const { verificationToken } = params;
-
+function VerifyEmailPage({ params: { verificationToken } }: { params: { verificationToken: string } }) {
   const { verifyUser } = useUserContext();
+  const [busy, setBusy] = useState(false);
 
   return (
-    <div className="auth-page  flex flex-col justify-center items-center">
-      <div className="bg-white flex flex-col justify-center gap-[1rem] px-[4rem] py-[2rem] rounded-md">
-        <h1 className="text-[#999] text-[2rem]">Verify Your Account</h1>
-        <button
-          className="px-4 py-2 self-center bg-blue-500 text-white rounded-md"
-          onClick={() => {
-            verifyUser(verificationToken);
-          }}
-        >
-          Verify
-        </button>
-      </div>
-    </div>
+    <AuthShell title="Verify your account" subtitle="Confirm your email address to finish setting up.">
+      <SubmitButton
+        type="button"
+        busy={busy}
+        onClick={async () => {
+          setBusy(true);
+          await verifyUser(verificationToken);
+          setBusy(false);
+        }}
+      >
+        Verify email
+      </SubmitButton>
+    </AuthShell>
   );
 }
 
-export default page;
+export default VerifyEmailPage;

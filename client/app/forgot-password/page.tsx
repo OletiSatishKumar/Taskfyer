@@ -1,11 +1,18 @@
+import AuthShell from "../Components/auth/AuthShell/AuthShell";
+import Link from "next/link";
+import { authLink } from "../Components/auth/AuthField/AuthField";
 import React from "react";
 import ForgotPasswordForm from "../Components/auth/ForgotPasswordForm/ForgotPasswordForm";
 
 function page() {
   return (
-    <div className="auth-page w-full h-full flex justify-center items-center">
+    <AuthShell
+      title="Forgot password?"
+      subtitle={<>We&apos;ll email you a reset link.</>}
+      footer={<>Remembered it? <Link href="/login" className={authLink}>Log in</Link></>}
+    >
       <ForgotPasswordForm />
-    </div>
+    </AuthShell>
   );
 }
 

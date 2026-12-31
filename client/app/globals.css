@@ -58,31 +58,38 @@
   }
 }
 
+/* desktop scale: everything sized in rem follows the root size.
+   Public pages use 87.5%, the signed-in app 96%. */
+@media (min-width: 1024px) {
+  html {
+    font-size: 87.5%;
+  }
+
+  html.compact {
+    font-size: 100%;
+  }
+}
+
 body {
-  background-color: #f9f9f9;
+  background: #fff;
+  color: #172b4d;
   height: 100vh;
+  height: 100dvh;
   position: relative;
 }
 
-.auth-page {
-  height: 100vh;
-  background: url("../public/glass-bg.png") no-repeat center center fixed;
+input,
+textarea,
+select {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.auth-page form {
-  position: relative;
-  box-shadow: 2px 3px 15px rgba(0, 0, 0, 0.08);
-}
-
-.auth-page img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 1;
-  opacity: 0.12;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #1d7aed;
+  box-shadow: 0 0 0 2px rgba(29, 122, 237, 0.25);
+  outline: none;
 }
 
 .main-layout::-webkit-scrollbar {
@@ -99,6 +106,147 @@ body {
   height: 0;
   border-top: 5px solid transparent;
   border-bottom: 5px solid transparent;
-  border-right: 8px solid #3aafae;
+  border-right: 8px solid #1d7aed;
   transform: translateY(-50%);
 }
+
+.brand-gradient {
+  background-color: #0c66e4;
+}
+
+.text-gradient {
+  color: #0c66e4;
+}
+
+.wave {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: wave 2.4s ease-in-out infinite;
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes float {
+  to { transform: translate(5rem, 4rem) scale(1.25); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+}
+
+@keyframes wave {
+  0%, 60%, 100% { transform: rotate(0); }
+  10%, 30% { transform: rotate(16deg); }
+  20%, 40% { transform: rotate(-8deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* design system for the signed-in app and the account pages */
+@layer components {
+  .btn {
+    @apply inline-flex h-9 flex-shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-sm px-3.5 text-sm font-medium transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-primary { @apply btn bg-indigo-600 text-white hover:-translate-y-0.5 hover:bg-indigo-700 hover:shadow-lg hover:shadow-indigo-500/30; }
+  .btn-secondary { @apply btn border border-slate-200 bg-white text-slate-700 hover:bg-slate-50; }
+  .btn-ghost { @apply btn text-slate-600 hover:bg-slate-100 hover:text-slate-900; }
+  .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
+  .btn-icon {
+    @apply inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-sm text-slate-500 transition-all active:scale-90 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:pointer-events-none disabled:opacity-40;
+  }
+  .input {
+    @apply h-9 w-full rounded-sm border border-slate-200 bg-white px-3 text-sm font-normal text-slate-900 placeholder:text-slate-400 hover:border-slate-300;
+  }
+  textarea.input { @apply h-auto py-2; }
+  .input:focus { border-color: #6366f1; box-shadow: 0 0 0 3px rgb(99 102 241 / 0.18); }
+  .input[aria-invalid="true"] { @apply border-red-400; }
+  .label { @apply flex flex-col gap-1.5 text-sm font-medium text-slate-700; }
+  .card { @apply rounded border border-slate-200 bg-white; }
+  .badge { @apply inline-flex h-5 items-center gap-1 whitespace-nowrap rounded-full px-2 text-xs font-medium; }
+  .section-title { @apply text-sm font-semibold text-slate-900; }
+}
+
+/* ---- motion and sticky notes (signed-in app) ---- */
+@keyframes rise-in { from { opacity: 0; transform: translateY(18px); } }
+@keyframes note-in { from { opacity: 0; transform: translateY(-28px) scale(1.12) rotate(-7deg); } 70% { transform: translateY(3px) scale(0.98) rotate(1deg); } }
+@keyframes note-slap {
+  0% { opacity: 0; transform: translateY(-120px) scale(1.7) rotate(14deg); }
+  55% { opacity: 1; transform: translateY(6px) scale(0.93) rotate(-4deg); }
+  75% { transform: scale(1.05) rotate(2deg); }
+  100% { transform: none; }
+}
+@keyframes glow { 50% { box-shadow: 0 0 0 6px rgb(99 102 241 / 0.35), 0 16px 30px -12px rgb(15 23 42 / 0.3); } }
+@keyframes pop { 50% { transform: scale(1.35); } }
+@keyframes burst { from { opacity: 0.9; transform: scale(0.6); } to { opacity: 0; transform: scale(2.8); } }
+@keyframes stamp { from { opacity: 0; transform: rotate(-12deg) scale(2.2); } }
+@keyframes bob { 50% { transform: translateY(-6px) rotate(-5deg); } }
+@keyframes grow { from { transform: scaleX(0); } }
+
+/* children arrive one after another */
+.stagger > * { animation: rise-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.stagger > :nth-child(2) { animation-delay: 0.06s; }
+.stagger > :nth-child(3) { animation-delay: 0.12s; }
+.stagger > :nth-child(4) { animation-delay: 0.18s; }
+.stagger > :nth-child(5) { animation-delay: 0.24s; }
+.stagger > :nth-child(6) { animation-delay: 0.3s; }
+.stagger > :nth-child(n + 7) { animation-delay: 0.36s; }
+
+.lift { transition: translate 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+.lift:hover { translate: 0 -4px; box-shadow: 0 14px 28px -16px rgb(15 23 42 / 0.35); }
+.bob { animation: bob 3s ease-in-out infinite; }
+.grow { transform-origin: left; animation: grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards 0.2s; }
+.pop { animation: pop 0.35s ease; }
+.burst { animation: burst 0.6s ease-out forwards; }
+.stamp { transform: rotate(-12deg); animation: stamp 0.35s ease-out backwards 0.2s; }
+
+/* a paper note: slightly crooked, taped at the top, corner folded */
+.note {
+  position: relative;
+  border-radius: 3px 3px 18px 3px;
+  rotate: var(--tilt, 0deg);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.12), 0 12px 20px -14px rgb(15 23 42 / 0.45);
+  animation: note-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: var(--delay, 0s);
+  transition: rotate 0.2s ease, translate 0.2s ease, scale 0.2s ease, box-shadow 0.2s ease;
+}
+.note:hover, .note:focus-within {
+  rotate: 0deg;
+  translate: 0 -6px;
+  scale: 1.03;
+  z-index: 1;
+  box-shadow: 0 2px 4px rgb(15 23 42 / 0.1), 0 24px 30px -16px rgb(15 23 42 / 0.45);
+}
+.note::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 4.5rem;
+  height: 18px;
+  translate: -50% 0;
+  rotate: -3deg;
+  background: rgb(255 255 255 / 0.55);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.12);
+}
+.note::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 8px 0 16px 0;
+  background: linear-gradient(315deg, #f8fafc 50%, rgb(15 23 42 / 0.12) 50%);
+}
+.note-fresh { animation: note-slap 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards, glow 1.2s ease 0.7s 2; }
+.hand { font-family: var(--font-hand), cursive; }

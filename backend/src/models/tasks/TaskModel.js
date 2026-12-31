@@ -5,7 +5,6 @@ const TaskSchema = new mongoose.Schema(
     title: {
       type: String,
       required: [true, "Please provide a title"],
-      unique: true,
     },
 
     description: {
@@ -15,12 +14,12 @@ const TaskSchema = new mongoose.Schema(
 
     dueDate: {
       type: Date,
-      default: Date.now(),
+      default: null,
     },
 
     status: {
       type: String,
-      enum: ["active", "inactive"],
+      enum: ["active", "inactive", "in_progress"],
       default: "active",
     },
 
@@ -39,6 +38,19 @@ const TaskSchema = new mongoose.Schema(
       type: mongoose.Schema.ObjectId,
       ref: "User",
       required: true,
+    },
+
+    // null for personal tasks
+    project: {
+      type: mongoose.Schema.ObjectId,
+      ref: "Project",
+      default: null,
+    },
+
+    assignee: {
+      type: mongoose.Schema.ObjectId,
+      ref: "User",
+      default: null,
     },
   },
   { timestamps: true }

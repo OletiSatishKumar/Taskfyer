@@ -8,6 +8,7 @@ const config: Config = {
     "./providers/**/*.{js,ts,jsx,tsx,mdx}",
     "./public/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./utils/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
   	extend: {
@@ -54,9 +55,10 @@ const config: Config = {
   			}
   		},
   		borderRadius: {
-  			lg: 'var(--radius)',
-  			md: 'calc(var(--radius) - 2px)',
-  			sm: 'calc(var(--radius) - 4px)'
+  			sm: '0.5rem',
+  			DEFAULT: '0.75rem',
+  			md: '0.875rem',
+  			lg: '1rem'
   		}
   	}
   },

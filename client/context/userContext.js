@@ -21,6 +21,8 @@ export const UserContextProvider = ({ children }) => {
     password: "",
   });
   const [loading, setLoading] = useState(false);
+  // false until we know whether the visitor has a session
+  const [authChecked, setAuthChecked] = useState(false);
 
   // register user
   const registerUser = async (e) => {
@@ -42,6 +44,7 @@ export const UserContextProvider = ({ children }) => {
     } catch (error) {
       console.log("Error registering user", error);
       toast.error(error.response?.data?.message || "Registration failed");
+      return error.response?.data?.message || "Registration failed";
     }
   };
 
@@ -59,13 +62,14 @@ export const UserContextProvider = ({ children }) => {
           withCredentials: true,
         }
       );
-      toast.success("User logged in successfully");
+      toast.success("Welcome back");
       setUserState({ email: "", password: "" });
       await getUser();
-      router.push("/");
+      router.push(sessionStorage.getItem("afterLogin") || "/");
     } catch (error) {
       console.log("Error logging in user", error);
       toast.error(error.response?.data?.message || "Login failed");
+      return error.response?.data?.message || "Login failed";
     }
   };
 
@@ -78,7 +82,7 @@ export const UserContextProvider = ({ children }) => {
       });
       loggedIn = !!res.data;
       setLoading(false);
-      if (!loggedIn) router.push("/login");
+      // protected pages redirect by themselves (useRedirect); "/" and auth pages are public
     } catch (error) {
       console.log("Error getting login status", error);
     }
@@ -125,6 +129,7 @@ export const UserContextProvider = ({ children }) => {
       setUser((prev) => ({ ...prev, ...res.data }));
       toast.success("User updated successfully");
       setLoading(false);
+      return true;
     } catch (error) {
       console.log("Error updating user", error);
       setLoading(false);
@@ -218,6 +223,7 @@ export const UserContextProvider = ({ children }) => {
       );
       toast.success("Password changed successfully");
       setLoading(false);
+      return true;
     } catch (error) {
       console.log("Error changing password", error);
       setLoading(false);
@@ -270,6 +276,7 @@ export const UserContextProvider = ({ children }) => {
       if (isLoggedIn) {
         await getUser();
       }
+      setAuthChecked(true);
     };
     loginStatusGetUser();
   }, []);
@@ -283,6 +290,7 @@ export const UserContextProvider = ({ children }) => {
   return (
     <UserContext.Provider
       value={{
+        authChecked,
         registerUser,
         userState,
         handlerUserInput,

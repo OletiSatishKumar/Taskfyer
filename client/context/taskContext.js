@@ -2,6 +2,7 @@ import axios from "axios";
 import React, { createContext, useEffect } from "react";
 import { useUserContext } from "./userContext";
 import toast from "react-hot-toast";
+import { errorMessage } from "@/utils/api";
 
 const TasksContext = createContext();
 
@@ -13,37 +14,14 @@ export const TasksProvider = ({ children }) => {
 
   const [tasks, setTasks] = React.useState([]);
   const [loading, setLoading] = React.useState(false);
-  const [task, setTask] = React.useState({});
+  // false until the first fetch for this user has finished
+  const [loaded, setLoaded] = React.useState(false);
+  // null when the task panel is closed, otherwise the task (or defaults) it shows
+  const [editor, setEditor] = React.useState(null);
 
-  const [isEditing, setIsEditing] = React.useState(false);
-  const [priority, setPriority] = React.useState("all");
-  const [activeTask, setActiveTask] = React.useState(null);
-  const [modalMode, setModalMode] = React.useState("");
-  const [profileModal, setProfileModal] = React.useState(false);
-
-  const openModalForAdd = () => {
-    setModalMode("add");
-    setIsEditing(true);
-    setTask({});
-  };
-
-  const openModalForEdit = (task) => {
-    setModalMode("edit");
-    setIsEditing(true);
-    setActiveTask(task);
-  };
-
-  const openProfileModal = () => {
-    setProfileModal(true);
-  };
-
-  const closeModal = () => {
-    setIsEditing(false);
-    setProfileModal(false);
-    setModalMode("");
-    setActiveTask(null);
-    setTask({});
-  };
+  const openModalForAdd = React.useCallback((defaults = {}) => setEditor({ ...defaults }), []);
+  const openModalForEdit = React.useCallback((task) => setEditor(task), []);
+  const closeModal = React.useCallback(() => setEditor(null), []);
 
   // get tasks
   const getTasks = async () => {
@@ -53,72 +31,68 @@ export const TasksProvider = ({ children }) => {
       setTasks(response.data.tasks);
     } catch (error) {
       console.log("Error getting tasks", error);
+      toast.error("Could not load your tasks");
     }
     setLoading(false);
-  };
-
-  // get task
-  const getTask = async (taskId) => {
-    setLoading(true);
-    try {
-      const response = await axios.get(`${serverUrl}/task/${taskId}`);
-      setTask(response.data);
-    } catch (error) {
-      console.log("Error getting task", error);
-    }
-    setLoading(false);
+    setLoaded(true);
   };
 
   const createTask = async (task) => {
-    setLoading(true);
     try {
       const res = await axios.post(`${serverUrl}/task/create`, task);
-      console.log("Task created", res.data);
-      setTasks([...tasks, res.data]);
-      toast.success("Task created successfully");
+      setTasks((list) => [...list, res.data]);
+      toast.success("Task created");
+      return true;
     } catch (error) {
       console.log("Error creating task", error);
+      toast.error(errorMessage(error));
+      return false;
     }
-    setLoading(false);
   };
 
+  // the change shows at once and is undone if the server refuses it
   const updateTask = async (task) => {
-    setLoading(true);
+    let before;
+    setTasks((list) =>
+      list.map((t) => {
+        if (t._id !== task._id) return t;
+        before = t;
+        return { ...t, ...task };
+      })
+    );
     try {
       const res = await axios.patch(`${serverUrl}/task/${task._id}`, task);
-
-      const newTasks = tasks.map((tsk) =>
-        tsk._id === res.data._id ? res.data : tsk
-      );
-
-      toast.success("Task updated successfully");
-
-      setTasks(newTasks);
+      setTasks((list) => list.map((t) => (t._id === res.data._id ? res.data : t)));
+      return true;
     } catch (error) {
       console.log("Error updating task", error);
+      if (before) setTasks((list) => list.map((t) => (t._id === before._id ? before : t)));
+      toast.error(errorMessage(error));
+      return false;
     }
-    setLoading(false);
   };
 
   const deleteTask = async (taskId) => {
-    setLoading(true);
     try {
       await axios.delete(`${serverUrl}/task/${taskId}`);
-
-      const newTasks = tasks.filter((tsk) => tsk._id !== taskId);
-
-      setTasks(newTasks);
+      setTasks((list) => list.filter((t) => t._id !== taskId));
+      toast.success("Task deleted");
+      return true;
     } catch (error) {
       console.log("Error deleting task", error);
+      toast.error(errorMessage(error));
+      return false;
     }
-    setLoading(false);
   };
 
-  const handleInput = (name) => (e) => {
-    if (name === "setTask") {
-      setTask(e);
-    } else {
-      setTask({ ...task, [name]: e.target.value });
+  const deleteAllTasks = async () => {
+    try {
+      await axios.delete(`${serverUrl}/tasks`);
+      setTasks([]);
+      toast.success("All tasks deleted");
+    } catch (error) {
+      console.log("Error deleting all tasks", error);
+      toast.error("Could not delete tasks");
     }
   };
 
@@ -126,7 +100,10 @@ export const TasksProvider = ({ children }) => {
   const activeTasks = tasks.filter((task) => !task.completed);
 
   useEffect(() => {
+    setTasks([]);
+    setLoaded(false);
     if (userId) getTasks();
+    else setEditor(null);
   }, [userId]);
 
   return (
@@ -134,25 +111,17 @@ export const TasksProvider = ({ children }) => {
       value={{
         tasks,
         loading,
-        task,
-        getTask,
+        loaded,
         createTask,
         updateTask,
         deleteTask,
-        priority,
-        setPriority,
-        handleInput,
-        isEditing,
-        setIsEditing,
+        deleteAllTasks,
+        editor,
         openModalForAdd,
         openModalForEdit,
-        activeTask,
         closeModal,
-        modalMode,
-        openProfileModal,
         activeTasks,
         completedTasks,
-        profileModal,
       }}
     >
       {children}

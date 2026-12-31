@@ -1,116 +1,36 @@
 "use client";
+import AuthField, { SubmitButton, authLink, passwordError } from "@/app/Components/auth/AuthField/AuthField";
+import AuthShell from "@/app/Components/auth/AuthShell/AuthShell";
 import { useUserContext } from "@/context/userContext";
+import Link from "next/link";
 import React, { useState } from "react";
-import toast from "react-hot-toast";
 
-interface Props {
-  params: {
-    resetToken: string;
-  };
-}
-
-function page({ params: { resetToken } }: Props) {
+function ResetPasswordPage({ params: { resetToken } }: { params: { resetToken: string } }) {
   const { resetPassword } = useUserContext();
-
-  const [showPassword, setShowPassword] = useState(false);
   const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [tried, setTried] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const mismatch = password !== confirm ? "The passwords do not match." : "";
 
-  const handlePasswordChange = (e: any) => {
-    setPassword(e.target.value);
-  };
-
-  const handleConfirmPasswordChange = (e: any) => {
-    setConfirmPassword(e.target.value);
-  };
-
-  const togglePassword = () => {
-    setShowPassword(!showPassword);
-  };
-
-  // handle submit
-  const handleSubmit = (e: any) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-
-    if (password !== confirmPassword) {
-      toast.error("Passwords do not match!");
-      return;
-    }
-
-    resetPassword(resetToken, password);
+    setTried(true);
+    if (passwordError(password) || mismatch) return;
+    setBusy(true);
+    await resetPassword(resetToken, password);
+    setBusy(false);
   };
 
   return (
-    <main className="auth-page w-full h-full flex justify-center items-center">
-      <form className="m-[2rem] px-10 py-14 rounded-lg bg-white max-w-[520px] w-full">
-        <div className="relative z-10">
-          <h1 className="mb-2 text-center text-[1.35rem] font-medium">
-            Reset Your Password!
-          </h1>
-          <div className="relative mt-[1rem] flex flex-col">
-            <label htmlFor="email" className="mb-1 text-[#999]">
-              New Password
-            </label>
-            <input
-              type={showPassword ? "text" : "password"}
-              value={password}
-              onChange={handlePasswordChange}
-              id="password"
-              name="password"
-              placeholder="*********"
-              className="px-4 py-3 border-[2px] rounded-md outline-[#2ECC71] text-gray-800"
-            />
-            <button
-              className="absolute p-1 right-4 top-[43%] text-[22px] text-[#999] opacity-45"
-              onClick={togglePassword}
-              type="button"
-            >
-              {showPassword ? (
-                <i className="fas fa-eye-slash"></i>
-              ) : (
-                <i className="fas fa-eye"></i>
-              )}
-            </button>
-          </div>
-          <div className="relative mt-[1rem] flex flex-col">
-            <label htmlFor="email" className="mb-1 text-[#999]">
-              Confirm Password
-            </label>
-            <input
-              type={showPassword ? "text" : "password"}
-              value={confirmPassword}
-              onChange={handleConfirmPasswordChange}
-              id="password"
-              name="password"
-              placeholder="*********"
-              className="px-4 py-3 border-[2px] rounded-md outline-[#2ECC71] text-gray-800"
-            />
-            <button
-              className="absolute p-1 right-4 top-[43%] text-[22px] text-[#999] opacity-45"
-              onClick={togglePassword}
-              type="button"
-            >
-              {showPassword ? (
-                <i className="fas fa-eye-slash"></i>
-              ) : (
-                <i className="fas fa-eye"></i>
-              )}
-            </button>
-          </div>
-          <div className="flex">
-            <button
-              type="submit"
-              onClick={handleSubmit}
-              className="mt-[1.5rem] flex-1 px-4 py-3 font-bold bg-[#2ECC71] text-white rounded-md hover:bg-[#1abc9c] transition-colors"
-            >
-              Reset Password
-            </button>
-          </div>
-        </div>
-        <img src="/flurry.png" alt="" />
+    <AuthShell title="Reset your password" subtitle="Choose a new password." footer={<Link href="/login" className={authLink}>Back to log in</Link>}>
+      <form noValidate className="flex flex-col gap-4" onSubmit={submit}>
+        <AuthField id="password" label="New password" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} error={tried ? passwordError(password) : ""} />
+        <AuthField id="confirmPassword" label="Confirm password" type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} error={tried ? mismatch : ""} />
+        <SubmitButton busy={busy}>Reset password</SubmitButton>
       </form>
-    </main>
+    </AuthShell>
   );
 }
 
-export default page;
+export default ResetPasswordPage;
