@@ -37,10 +37,10 @@ export const UserContextProvider = ({ children }) => {
     }
 
     try {
-      const res = await axios.post(`${serverUrl}/api/v1/register`, userState);
-      toast.success("User registered successfully");
+      await axios.post(`${serverUrl}/api/v1/register`, userState);
+      const sentTo = userState.email;
       setUserState({ name: "", email: "", password: "" });
-      router.push("/login");
+      return { sentTo };
     } catch (error) {
       console.log("Error registering user", error);
       toast.error(error.response?.data?.message || "Registration failed");
@@ -49,7 +49,7 @@ export const UserContextProvider = ({ children }) => {
   };
 
   // login user
-  const loginUser = async (e) => {
+  const loginUser = async (e, newPassword) => {
     e.preventDefault();
     try {
       const res = await axios.post(
@@ -57,6 +57,7 @@ export const UserContextProvider = ({ children }) => {
         {
           email: userState.email,
           password: userState.password,
+          newPassword,
         },
         {
           withCredentials: true,
@@ -67,6 +68,8 @@ export const UserContextProvider = ({ children }) => {
       await getUser();
       router.push(sessionStorage.getItem("afterLogin") || "/");
     } catch (error) {
+      // invited people must replace their temporary password first
+      if (error.response?.data?.mustChangePassword) return { mustChangePassword: true };
       console.log("Error logging in user", error);
       toast.error(error.response?.data?.message || "Login failed");
       return error.response?.data?.message || "Login failed";
@@ -85,6 +88,10 @@ export const UserContextProvider = ({ children }) => {
       // protected pages redirect by themselves (useRedirect); "/" and auth pages are public
     } catch (error) {
       console.log("Error getting login status", error);
+      // no reply at all means the server is down, not that the visitor is signed out
+      if (!error.response) {
+        toast.error("Cannot reach the server. Please try again shortly.", { id: "offline" });
+      }
     }
     return loggedIn;
   };
@@ -164,10 +171,13 @@ export const UserContextProvider = ({ children }) => {
         {},
         { withCredentials: true }
       );
-      toast.success("User verified successfully");
-      getUser();
+      toast.success("Email verified");
       setLoading(false);
-      router.push("/");
+      // new sign-ups have no session yet, so they log in next
+      if (user._id) {
+        await getUser();
+        router.push("/");
+      } else router.push("/login");
     } catch (error) {
       console.log("Error verifying user", error);
       toast.error(error.response?.data?.message || "Verification failed");
@@ -184,7 +194,7 @@ export const UserContextProvider = ({ children }) => {
         { email },
         { withCredentials: true }
       );
-      toast.success("Forgot password email sent successfully");
+      toast.success("If that email has an account, a reset link is on its way");
       setLoading(false);
     } catch (error) {
       console.log("Error sending forgot password email", error);

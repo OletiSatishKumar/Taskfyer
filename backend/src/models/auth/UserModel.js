@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
 import bcrypt from "bcrypt";
 
+
 const UserSchema = new mongoose.Schema(
   {
     name: {
@@ -13,10 +14,7 @@ const UserSchema = new mongoose.Schema(
       required: [true, "Please an email"],
       unique: true,
       trim: true,
-      match: [
-        /^([\w-\.]+@([\w-]+\.)+[\w-]{2,4})?$/,
-        "Please add a valid email",
-      ],
+      match: [/^([\w.+'%-]+@([\w-]+\.)+[\w-]{2,})?$/, "Please add a valid email"],
     },
     password: {
       type: String,
@@ -39,6 +37,24 @@ const UserSchema = new mongoose.Schema(
       default: "user",
     },
 
+    // raised on every password change, which signs out older sessions
+    tokenVersion: {
+      type: Number,
+      default: 0,
+    },
+
+    // true for invited people until they replace the emailed password
+    mustChangePassword: {
+      type: Boolean,
+      default: false,
+    },
+
+    // true for new sign-ups until they open the emailed link
+    mustVerify: {
+      type: Boolean,
+      default: false,
+    },
+
     isVerified: {
       type: Boolean,
       default: false,
@@ -48,10 +64,10 @@ const UserSchema = new mongoose.Schema(
 );
 
 // hash the password before saving
-UserSchema.pre("save", async function (next) {
+UserSchema.pre("save", async function () {
   // check if the password is not modified
   if (!this.isModified("password")) {
-    return next();
+    return;
   }
 
   // hash the password  ==> bcrypt
@@ -61,9 +77,6 @@ UserSchema.pre("save", async function (next) {
   const hashedPassword = await bcrypt.hash(this.password, salt);
   // set the password to the hashed password
   this.password = hashedPassword;
-
-  // call the next middleware
-  next();
 });
 
 const User = mongoose.model("User", UserSchema);

@@ -1,0 +1,11 @@
+<div style="font-family: Arial, sans-serif; color: #172b4d; max-width: 480px">
+  <h2>Hello {{name}},</h2>
+  <p><strong>{{invitedBy}}</strong> added you to the project <strong>{{project}}</strong> on Taskfyer.</p>
+  {{#if password}}
+  <p>Log in with these details. You will be asked to choose a new password.</p>
+  <p>Email: <strong>{{email}}</strong><br />Temporary password: <strong>{{password}}</strong></p>
+  {{else}}
+  <p>Log in with your usual password to open it.</p>
+  {{/if}}
+  <p><a href="{{link}}" style="background: #0c66e4; color: #fff; padding: 10px 20px; border-radius: 8px; text-decoration: none">Log in</a></p>
+</div>

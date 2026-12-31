@@ -45,10 +45,11 @@ function Shell({ children }: { children: React.ReactNode }) {
       const target = e.target as HTMLElement;
       const typing = target.closest("input,textarea,select,[contenteditable=true]");
       const busy = editor || document.querySelector("[aria-modal=true]");
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      const key = e.key?.toLowerCase(); // browser autofill sends key events without a key
+      if ((e.metaKey || e.ctrlKey) && key === "k") {
         e.preventDefault();
         if (!busy) setSearch(true);
-      } else if (e.key.toLowerCase() === "n" && !typing && !busy && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      } else if (key === "n" && !typing && !busy && !e.metaKey && !e.ctrlKey && !e.altKey) {
         e.preventDefault();
         create();
       }

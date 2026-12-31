@@ -66,7 +66,6 @@ function Workspace({ projectId, initialView, task }: Props) {
 
   const channel = project.channels.find((c) => c._id === view);
   const tab = tabs.some((t) => t.id === view) ? view : "channels";
-  const inviteLink = project.inviteToken ? `${window.location.origin}/join?token=${project.inviteToken}` : "";
 
   const run = async (action: () => Promise<void>) => {
     try {
@@ -82,11 +81,17 @@ function Workspace({ projectId, initialView, task }: Props) {
     setView(id === "channels" && first && window.matchMedia("(min-width: 768px)").matches ? first : id);
   };
 
-  const copyInvite = () =>
-    run(async () => {
-      await navigator.clipboard.writeText(inviteLink);
-      toast.success("Invite link copied");
-    });
+  const invite = async (name: string, email: string) => {
+    try {
+      const res = await axios.post(`${base}/invite`, { name, email });
+      toast.success(res.data.message);
+      await load();
+      return true;
+    } catch (error) {
+      toast.error(errorMessage(error));
+      return false;
+    }
+  };
 
   const openDirect = (memberId: string) =>
     run(async () => {
@@ -100,15 +105,6 @@ function Workspace({ projectId, initialView, task }: Props) {
       await axios.post(`${base}/requests/${memberId}`, { approve });
       await load();
     });
-
-  const resetInvite = async () => {
-    if (!(await ask({ title: "Reset the invite link?", text: "The old link will stop working.", confirm: "Reset link" }))) return;
-    run(async () => {
-      await axios.post(`${base}/invite/reset`);
-      await load();
-      toast.success("New invite link created");
-    });
-  };
 
   const remove = async (memberId: string, title: string, confirm: string) => {
     if (!(await ask({ title, confirm, danger: true }))) return;
@@ -156,19 +152,12 @@ function Workspace({ projectId, initialView, task }: Props) {
         <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4 md:px-8">
           {tab === "tasks" && <TeamBoard project={project} userId={userId} highlight={task} />}
           {tab === "team" && (
-            <TeamPanel project={project} inviteLink={inviteLink} onAnswer={answer} onMessage={openDirect} onCopy={copyInvite} onRemove={(id, name) => remove(id, `Remove ${name} from this project?`, "Remove")} />
+            <TeamPanel project={project} onInvite={invite} onAnswer={answer} onMessage={openDirect} onRemove={(id, name) => remove(id, `Remove ${name} from this project?`, "Remove")} />
           )}
           {tab === "settings" && (
             <div className="flex max-w-3xl flex-col gap-4">
               {project.isOwner ? (
                 <>
-                  <section className="card flex flex-wrap items-center gap-3 p-4">
-                    <div className="min-w-0 flex-1">
-                      <h2 className="section-title">Reset invite link</h2>
-                      <p className="text-sm text-slate-500">Stops the current link from working and makes a new one.</p>
-                    </div>
-                    <button type="button" className="btn-secondary" onClick={resetInvite}>Reset link</button>
-                  </section>
                   <section className="card flex flex-wrap items-center gap-3 !border-red-200 p-4">
                     <div className="min-w-0 flex-1">
                       <h2 className="section-title">Delete project</h2>

@@ -8,7 +8,13 @@ const streams = new Map(); // userId -> Set of open responses
 
 const deliver = ({ users, event }) => {
   const data = `data: ${JSON.stringify(event)}\n\n`;
-  users.forEach((user) => streams.get(user)?.forEach((res) => res.write(data)));
+  users.forEach((user) =>
+    streams.get(user)?.forEach((res) => {
+      res.write(data);
+      // drop the stream; a browser that is still signed in reconnects
+      if (event.type === "signout") res.end();
+    })
+  );
 };
 
 const tail = async () => {

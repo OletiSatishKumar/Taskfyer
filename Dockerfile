@@ -1,11 +1,11 @@
 # Step 1: Build the React client
-FROM node:18 AS client-build
+FROM node:22 AS client-build
 WORKDIR /app
 COPY client ./client
 RUN cd client && npm install && npm run build
 
 # Step 2: Build the backend and serve frontend
-FROM node:18
+FROM node:22
 WORKDIR /app
 
 # Copy backend

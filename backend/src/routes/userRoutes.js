@@ -21,11 +21,12 @@ import {
   deleteUser,
   getAllUsers,
 } from "../controllers/auth/adminController.js";
+import { emailLimits, loginLimits } from "../middleware/rateLimit.js";
 
 const router = express.Router();
 
-router.post("/register", registerUser);
-router.post("/login", loginUser);
+router.post("/register", emailLimits, registerUser);
+router.post("/login", loginLimits, loginUser);
 router.get("/logout", logoutUser);
 router.get("/user", protect, getUser);
 router.patch("/user", protect, updateUser);
@@ -46,7 +47,7 @@ router.post("/verify-email", protect, verifyEmail);
 router.post("/verify-user/:verificationToken", verifyUser);
 
 // forgot password
-router.post("/forgot-password", forgotPassword);
+router.post("/forgot-password", emailLimits, forgotPassword);
 
 //reset password
 router.post("/reset-password/:resetPasswordToken", resetPassword);

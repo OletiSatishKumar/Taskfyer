@@ -1,21 +1,34 @@
 "use client";
 import { useUserContext } from "@/context/userContext";
 import { Project } from "@/utils/types";
-import { Copy, MessageSquare } from "lucide-react";
+import { MessageSquare, Send } from "lucide-react";
 import React from "react";
 import Avatar from "../ui/Avatar";
 
 interface Props {
   project: Project;
-  inviteLink: string;
+  onInvite: (name: string, email: string) => Promise<boolean>;
   onAnswer: (memberId: string, approve: boolean) => void;
   onMessage: (memberId: string) => void;
   onRemove: (memberId: string, name: string) => void;
-  onCopy: () => void;
 }
 
-function TeamPanel({ project, inviteLink, onAnswer, onMessage, onRemove, onCopy }: Props) {
+function TeamPanel({ project, onInvite, onAnswer, onMessage, onRemove }: Props) {
   const userId: string = useUserContext().user._id;
+  const [name, setName] = React.useState("");
+  const [email, setEmail] = React.useState("");
+  const [busy, setBusy] = React.useState(false);
+
+  const invite = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    if (await onInvite(name.trim(), email.trim())) {
+      setName("");
+      setEmail("");
+    }
+    setBusy(false);
+  };
+
   return (
     <div className="flex max-w-3xl flex-col gap-4">
       {project.requests.length > 0 && (
@@ -64,11 +77,12 @@ function TeamPanel({ project, inviteLink, onAnswer, onMessage, onRemove, onCopy 
       {project.isOwner && (
         <section className="card p-4">
           <h2 className="section-title">Invite people</h2>
-          <p className="mb-3 text-sm text-slate-500">Share this link. You approve each person who uses it.</p>
-          <div className="flex gap-2">
-            <input readOnly value={inviteLink} aria-label="Invite link" className="input" onFocus={(e) => e.target.select()} />
-            <button type="button" className="btn-primary" onClick={onCopy}><Copy size={15} /> Copy</button>
-          </div>
+          <p className="mb-3 text-sm text-slate-500">We&apos;ll email them an invitation. New people also get a temporary password.</p>
+          <form className="flex flex-col gap-2 sm:flex-row" onSubmit={invite}>
+            <input required maxLength={60} value={name} onChange={(e) => setName(e.target.value)} placeholder="Name" aria-label="Name" className="input" />
+            <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" aria-label="Email" className="input" />
+            <button type="submit" className="btn-primary" disabled={busy}><Send size={15} /> {busy ? "Sending…" : "Send invite"}</button>
+          </form>
         </section>
       )}
     </div>

@@ -1,9 +1,9 @@
 import jwt from "jsonwebtoken";
 
 //use user id to generate token
-const generateToken = (id) => {
+const generateToken = (id, version = 0) => {
   // token must be returned to the client
-  return jwt.sign({ id }, process.env.JWT_SECRET, {
+  return jwt.sign({ id, version }, process.env.JWT_SECRET, {
     expiresIn: "30d",
   });
 };

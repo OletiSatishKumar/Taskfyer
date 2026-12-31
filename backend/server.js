@@ -18,6 +18,10 @@ const port = process.env.PORT || 8000;
 
 const app = express();
 
+// behind a proxy (Caddy, Render) the visitor's address is in X-Forwarded-For
+const proxies = process.env.TRUST_PROXY ?? (process.env.NODE_ENV === "production" ? 1 : 0);
+app.set("trust proxy", Number(proxies));
+
 // middleware
 app.use(
   cors({
@@ -30,22 +34,16 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
-// error handler middleware
-app.use(errorHandler);
-
 //routes
 const routeFiles = fs.readdirSync("./src/routes");
 
-routeFiles.forEach((file) => {
-  // use dynamic import
-  import(`./src/routes/${file}`)
-    .then((route) => {
-      app.use("/api/v1", route.default);
-    })
-    .catch((err) => {
-      console.log("Failed to load route file", err);
-    });
-});
+for (const file of routeFiles) {
+  const route = await import(`./src/routes/${file}`);
+  app.use("/api/v1", route.default);
+}
+
+// errors from any route or parser end up here, so it comes last
+app.use(errorHandler);
 
 const server = async () => {
   try {

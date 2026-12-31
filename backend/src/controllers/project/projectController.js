@@ -6,9 +6,12 @@ import Channel from "../../models/projects/ChannelModel.js";
 import Message from "../../models/projects/MessageModel.js";
 import Notification from "../../models/projects/NotificationModel.js";
 import User from "../../models/auth/UserModel.js";
+import { findByEmail, normalizeEmail, EMAIL_PATTERN } from "../../helpers/email.js";
 import TaskModel from "../../models/tasks/TaskModel.js";
 import { publish } from "../../helpers/events.js";
 import { notify } from "../../helpers/notify.js";
+import sendEmail from "../../helpers/sendEmail.js";
+import { files, removeProjectData } from "../../helpers/cleanup.js";
 
 const PERSON = "name email";
 const newToken = () => crypto.randomBytes(24).toString("hex");
@@ -18,14 +21,6 @@ const fail = (res, status, message) => res.status(status).json({ message });
 
 const MAX_FILE = 10 * 1024 * 1024;
 const PAGE = 50;
-
-const files = () =>
-  new mongoose.mongo.GridFSBucket(mongoose.connection.db, { bucketName: "files" });
-
-const removeFiles = async (filter) => {
-  const messages = await Message.find({ ...filter, "file.id": { $exists: true } });
-  await Promise.all(messages.map((m) => files().delete(m.file.id).catch(() => {})));
-};
 
 // send a live update about a project to the given people (default: all members)
 const announce = (project, event, users = project.members) =>
@@ -113,15 +108,7 @@ export const getProject = asyncHandler(async (req, res) => {
 });
 
 export const deleteProject = asyncHandler(async (req, res) => {
-  const project = req.project._id;
-  await removeFiles({ project });
-  await Promise.all([
-    Message.deleteMany({ project }),
-    Channel.deleteMany({ project }),
-    TaskModel.deleteMany({ project }),
-    Notification.deleteMany({ project }),
-    Project.deleteOne({ _id: project }),
-  ]);
+  await removeProjectData(req.project._id);
   await announce(req.project, { type: "project" });
   res.json({ message: "Project deleted" });
 });
@@ -179,6 +166,75 @@ export const getInvite = asyncHandler(async (req, res) => {
     invitedBy: project.owner?.name,
     alreadyMember: has(project.members),
     pending: has(project.requests),
+  });
+});
+
+const sendInvitation = (req, person, password) =>
+  sendEmail(
+    `${req.user.name} invited you to ${req.project.name}`,
+    person.email,
+    process.env.USER_EMAIL,
+    req.user.email,
+    "invitation",
+    person.name,
+    `${process.env.CLIENT_URL}/login`,
+    { invitedBy: req.user.name, project: req.project.name, email: person.email, password }
+  );
+
+// the owner adds someone by email; new people get an account and a temporary password
+export const inviteMember = asyncHandler(async (req, res) => {
+  const name = clean(req.body.name);
+  const email = normalizeEmail(req.body.email);
+  if (!name || name.length > 60) return fail(res, 400, "Enter a name (up to 60 characters)");
+  if (!EMAIL_PATTERN.test(email)) {
+    return fail(res, 400, "Enter a valid email address");
+  }
+
+  let person = await findByEmail(email);
+  const member = person && req.project.members.some((id) => id.equals(person._id));
+  // nothing to resend to someone who already has their own password
+  if (member && !person.mustChangePassword) {
+    return fail(res, 400, "That person is already in this project");
+  }
+
+  const isNew = !person;
+  // a password is only ever generated for an account made by an invitation and
+  // not used yet; one that somebody chose is never replaced
+  const needsPassword = isNew || person.mustChangePassword;
+  const password = needsPassword ? crypto.randomBytes(9).toString("base64url") : undefined;
+  if (isNew) {
+    person = await User.create({ name, email, password, mustChangePassword: true });
+  }
+
+  let emailed = true;
+  try {
+    await sendInvitation(req, person, password);
+  } catch {
+    // never leave someone with a password they were not told
+    if (password) {
+      if (isNew) await User.deleteOne({ _id: person._id });
+      return fail(res, 502, "The invitation email could not be sent. Please try again later.");
+    }
+    emailed = false;
+  }
+
+  // a repeated invitation replaces the temporary password
+  if (password && !isNew) {
+    person.password = password;
+    await person.save();
+  }
+
+  req.project.members.addToSet(person._id);
+  req.project.requests.pull(person._id);
+  await req.project.save();
+  await announce(req.project, { type: "project" });
+  await notify([person._id], {
+    project: req.project._id,
+    text: `${req.user.name} added you to ${req.project.name}`,
+    link: `/projects/${req.project._id}`,
+  });
+  res.status(201).json({
+    message: emailed ? `Invitation sent to ${email}` : `${person.name} was added, but the email could not be sent`,
   });
 });
 
@@ -322,7 +378,7 @@ export const updateProjectTask = asyncHandler(async (req, res) => {
     mongoose.isValidObjectId(req.params.taskId) && (await TaskModel.findOne(filter));
   if (!before) return fail(res, 404, "Task not found");
 
-  const task = await TaskModel.findOneAndUpdate(filter, data, { new: true });
+  const task = await TaskModel.findOneAndUpdate(filter, data, { returnDocument: "after" });
 
   if (String(task.assignee) !== String(before.assignee)) {
     await notifyAssignee(req, task);
@@ -376,7 +432,7 @@ export const openDirect = asyncHandler(async (req, res) => {
   const channel = await Channel.findOneAndUpdate(
     { project: req.project._id, name },
     { $setOnInsert: { type: "dm", participants: [me, other] } },
-    { new: true, upsert: true }
+    { returnDocument: "after", upsert: true }
   );
   await announce(req.project, { type: "project" }, channel.participants);
   res.json(channel);

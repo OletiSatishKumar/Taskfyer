@@ -7,7 +7,7 @@ export const notify = async (userIds, { project, text, link }) => {
     const notification = await Notification.findOneAndUpdate(
       { user, project, link, read: false },
       { text },
-      { new: true, upsert: true }
+      { returnDocument: "after", upsert: true }
     );
     await publish([user], { type: "notification", notification });
   }

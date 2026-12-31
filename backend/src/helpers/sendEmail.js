@@ -16,17 +16,17 @@ const sendEmail = async (
   reply_to,
   template,
   name,
-  link
+  link,
+  extra = {}
 ) => {
+  // Gmail with an app password
   const transporter = nodeMailer.createTransport({
-    service: "Outlook365",
-    host: "smtp.office365.com",
-    port: 587,
-    secure: false,
+    service: "gmail",
     auth: {
-      user: process.env.USER_EMAIL, //Your Outlook email
-      pass: process.env.EMAIL_PASS, //Your Outlook password
+      user: process.env.USER_EMAIL,
+      pass: process.env.EMAIL_PASS?.replace(/\s/g, ""), // shown by Google in groups of four
     },
+    connectionTimeout: 10000, // fail quickly if the host blocks email
   });
 
   const handlebarsOptions = {
@@ -50,6 +50,7 @@ const sendEmail = async (
     context: {
       name: name,
       link: link,
+      ...extra,
     },
   };
 

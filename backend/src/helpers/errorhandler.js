@@ -1,4 +1,4 @@
-// error handler middleware
+// error handler middleware, registered after every route
 const errorHandler = (err, req, res, next) => {
   // check if response headers have already been sent to the client
   if (res.headersSent) {
@@ -6,20 +6,24 @@ const errorHandler = (err, req, res, next) => {
     return next(err);
   }
 
-  // set the status code of the response
-  const statusCode =
-    res.statusCode && res.statusCode >= 400 ? res.statusCode : 500;
-  res.status(statusCode); // set the status code of the response
+  let status = err.status || err.statusCode || (res.statusCode >= 400 ? res.statusCode : 500);
+  let message = err.message;
 
-  // log error stack trace to the console if not in production --> for debugging
-  if (process.env.NODE_ENV !== "production") {
-    console.log(err);
+  if (err.name === "ValidationError" || err.name === "CastError") {
+    status = 400;
+    message = "Some of the values sent are not valid";
+  } else if (err.type === "entity.too.large") {
+    message = "That is too large to upload";
+  } else if (err.type === "entity.parse.failed") {
+    message = "The request could not be read";
+  } else if (status >= 500) {
+    message = "Something went wrong";
   }
 
-  res.json({
-    message: err.message,
-    stack: process.env.NODE_ENV === "production" ? null : err.stack,
-  });
+  // details stay in the server log
+  if (status >= 500 || process.env.NODE_ENV !== "production") console.log(err);
+
+  res.status(status).json({ message });
 };
 
 export default errorHandler;

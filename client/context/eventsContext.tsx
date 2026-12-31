@@ -2,6 +2,7 @@
 import { useUserContext } from "@/context/userContext";
 import { API } from "@/utils/api";
 import { ProjectEvent } from "@/utils/types";
+import axios from "axios";
 import React, { createContext, useCallback, useContext, useEffect, useRef } from "react";
 
 type Listener = (event: ProjectEvent) => void;
@@ -29,10 +30,24 @@ export function EventsProvider({ children }: { children: React.ReactNode }) {
     const emit = (event: ProjectEvent) =>
       listeners.current.forEach((listener) => listener(event));
 
+    // the password changed or the account was removed. The device that made the
+    // change gets a new cookie in that reply, so wait for it before asking
+    const checkSession = () => {
+      setTimeout(() => {
+        axios.get(`${API}/user`).catch((error) => {
+          if (error.response?.status === 401) window.location.assign("/login");
+        });
+      }, 1500);
+    };
+
     const connect = () => {
       stream = new EventSource(`${API}/events`, { withCredentials: true });
       stream.onopen = () => emit({ type: "connected" });
-      stream.onmessage = (e) => emit(JSON.parse(e.data));
+      stream.onmessage = (e) => {
+        const event = JSON.parse(e.data);
+        if (event.type === "signout") return checkSession();
+        emit(event);
+      };
       stream.onerror = () => {
         // the browser retries by itself unless the server refused
         if (stream.readyState === EventSource.CLOSED) {

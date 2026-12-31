@@ -33,7 +33,7 @@ Taskfyer is a task manager for one person and for small teams, built on the MERN
 | Backend | Node.js, Express 4 (ES modules), Mongoose 8 |
 | Database | MongoDB (also stores uploaded files with GridFS, and live events) |
 | Login | JSON Web Token in an HTTP-only cookie, passwords hashed with bcrypt |
-| Email | Nodemailer over Outlook 365 SMTP, Handlebars templates |
+| Email | Nodemailer over Gmail SMTP, Handlebars templates |
 | Live updates | Server-Sent Events (SSE) |
 | Delivery | Docker, Docker Compose, Caddy (HTTPS) |
 
@@ -45,7 +45,7 @@ flowchart LR
     U -->|REST /api/v1 + cookie| A[Express API :8000]
     A -->|live events, SSE| U
     A --> D[(MongoDB)]
-    A -->|verify and reset mails| M[Outlook 365 SMTP]
+    A -->|verify and reset mails| M[Gmail SMTP]
 ```
 
 The browser calls the API directly. In production, Caddy puts both behind one domain: `/api/*` goes to the backend and everything else to the web app.
@@ -160,17 +160,17 @@ The left menu can be collapsed to icons. On a phone it opens as a drawer, with a
 |---|---|---|
 | `/` | Landing page for visitors, **Overview** when logged in | no |
 | `/login`, `/register` | Log in and sign up | no |
-| `/forgot-password`, `/reset-password/[token]` | Password recovery | no |
-| `/verify-email/[token]` | Email verification | no |
+| `/forgot-password`, `/reset-password?token=` | Password recovery | no |
+| `/verify-email?token=` | Email verification | no |
 | `/tasks` | My Tasks: list, board or calendar | yes |
 | `/deck` | My Deck | yes |
 | `/calendar` | Month, week and day | yes |
 | `/pending`, `/in-progress`, `/completed`, `/overdue` | Tasks by status | yes |
 | `/projects` | Your projects | yes |
-| `/projects/[projectId]` | Board, channels, team and settings | yes |
+| `/projects/view?id=` | Board, channels, team and settings | yes |
 | `/messages` | Chats across your projects | yes |
 | `/profile`, `/settings` | Your account and preferences | yes |
-| `/join/[token]` | Accept an invitation | yes |
+| `/join?token=` | Accept an invitation | yes |
 
 ### Screenshots
 
@@ -245,7 +245,9 @@ Base URL: `http://localhost:8000/api/v1`. "Login" means the session cookie is re
 | POST | `/verify-email` | login | Send a verification email |
 | POST | `/verify-user/:token` | public | Confirm the email |
 | GET | `/admin/users` | creator, admin | List users |
-| DELETE | `/admin/users/:id` | admin | Delete a user |
+| DELETE | `/admin/users/:id` | admin | Delete a user. Their projects pass to another member |
+
+Login, sign-up and forgot-password are rate limited. Behind a reverse proxy, `TRUST_PROXY` sets how many proxies to trust (default 1 when `NODE_ENV=production`).
 
 ### Personal tasks
 
@@ -311,9 +313,9 @@ A task with no `project` is a personal task.
 
 ### You need
 
-- Node.js 18 or newer
+- Node.js 20.19 or newer
 - MongoDB (local, Docker or Atlas)
-- An Outlook account, only for verification and reset emails
+- A Gmail account with an app password, for verification, reset and invitation emails
 
 ### 1. Start MongoDB (skip if you have one)
 
@@ -331,9 +333,9 @@ JWT_SECRET=a-long-random-string
 CLIENT_URL=http://localhost:3000
 PORT=8000
 
-# optional, for emails
-USER_EMAIL=you@outlook.com
-EMAIL_PASS=your-password
+# needed for sign-up, password reset and invitations
+USER_EMAIL=you@gmail.com
+EMAIL_PASS=your-app-password
 ```
 
 `client/.env.local`

@@ -12,6 +12,7 @@ router.get("/projects", protect, c.listProjects);
 router.post("/projects", protect, c.createProject);
 router.get("/projects/:projectId", member, c.getProject);
 router.delete("/projects/:projectId", owner, c.deleteProject);
+router.post("/projects/:projectId/invite", owner, c.inviteMember);
 router.post("/projects/:projectId/invite/reset", owner, c.resetInvite);
 router.delete("/projects/:projectId/members/:userId", member, c.removeMember);
 
