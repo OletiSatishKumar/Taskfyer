@@ -1,7 +1,7 @@
 "use client";
 import { ChevronRight, Menu as MenuIcon, Search } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import usePath from "@/hooks/usePath";
 import React, { useEffect, useState } from "react";
 import Avatar from "../ui/Avatar";
 import Menu from "../ui/Menu";
@@ -17,7 +17,7 @@ interface Props {
 const key = "rounded border border-slate-200 bg-white px-1.5 text-[0.7rem] font-medium text-slate-400";
 
 function AppHeader({ onMenu, onSearch }: Props) {
-  const pathname = usePathname();
+  const pathname = usePath();
   const { user, items, header } = useUserMenu();
   const [mod, setMod] = useState("Ctrl");
   const crumbs = crumbsFor(pathname);

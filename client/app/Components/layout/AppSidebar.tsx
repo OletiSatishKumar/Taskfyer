@@ -7,7 +7,7 @@ import { LogOut, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { LayoutGroup, motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import usePath from "@/hooks/usePath";
 import React, { useId, useState } from "react";
 import { CountKey, isActive, navGroups } from "./nav";
 
@@ -18,7 +18,7 @@ interface Props {
 }
 
 function AppSidebar({ collapsed, onToggle, onNavigate }: Props) {
-  const pathname = usePathname();
+  const pathname = usePath();
   const { tasks } = useTasks();
   const group = useId(); // the drawer and the sidebar each slide their own highlight
   const { logoutUser } = useUserContext();
