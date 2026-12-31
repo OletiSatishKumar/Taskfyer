@@ -1,1 +1,4 @@
 .env
+
+# Render env files (contain secrets)
+.env.render

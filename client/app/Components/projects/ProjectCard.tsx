@@ -29,7 +29,7 @@ function ProjectCard({ project, userId }: { project: TeamProject; userId: string
   const active = lastActivity(project);
 
   return (
-    <Link href={`/projects/${project._id}`} className="card lift flex min-w-0 flex-col gap-4 p-4 hover:border-indigo-300">
+    <Link href={`/projects/view?id=${project._id}`} className="card lift flex min-w-0 flex-col gap-4 p-4 hover:border-indigo-300">
       <div className="flex items-start gap-3">
         <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-sm bg-indigo-50 text-base font-bold uppercase text-indigo-600">
           {project.name.charAt(0)}

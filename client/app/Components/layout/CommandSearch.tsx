@@ -44,17 +44,17 @@ function CommandSearch({ onClose }: { onClose: () => void }) {
     const found: Result[] = projects
       .filter((p) => hit(p.name, p.description))
       .slice(0, 5)
-      .map((p) => ({ id: p._id, group: "Projects", title: p.name, note: `${p.members.length} members`, icon: FolderKanban, open: go(`/projects/${p._id}`) }));
+      .map((p) => ({ id: p._id, group: "Projects", title: p.name, note: `${p.members.length} members`, icon: FolderKanban, open: go(`/projects/view?id=${p._id}`) }));
     const team: Result[] = projects
       .flatMap((p) => p.tasks.map((t) => ({ t, p })))
       .filter(({ t }) => hit(t.title, t.description ?? ""))
       .slice(0, 8)
-      .map(({ t, p }) => ({ id: t._id, group: "Project tasks", title: t.title, note: p.name, icon: SquareCheck, open: go(`/projects/${p._id}?view=tasks&task=${t._id}`) }));
+      .map(({ t, p }) => ({ id: t._id, group: "Project tasks", title: t.title, note: p.name, icon: SquareCheck, open: go(`/projects/view?id=${p._id}&view=tasks&task=${t._id}`) }));
     const channels: Result[] = projects
       .flatMap((p) => p.channels.filter((c) => c.type !== "dm").map((c) => ({ c, p })))
       .filter(({ c }) => hit(c.name))
       .slice(0, 5)
-      .map(({ c, p }) => ({ id: c._id, group: "Channels", title: c.name, note: p.name, icon: Hash, open: go(`/projects/${p._id}?view=${c._id}`) }));
+      .map(({ c, p }) => ({ id: c._id, group: "Channels", title: c.name, note: p.name, icon: Hash, open: go(`/projects/view?id=${p._id}&view=${c._id}`) }));
 
     return [...mine, ...found, ...team, ...channels, ...pages];
   }, [query, tasks, projects, router, openModalForEdit]);

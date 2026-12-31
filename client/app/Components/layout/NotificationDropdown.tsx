@@ -1,4 +1,5 @@
 "use client";
+import { appLink } from "@/utils/links";
 import { useEvents } from "@/context/eventsContext";
 import { Notification as Item } from "@/utils/types";
 import { AnimatePresence, motion } from "framer-motion";
@@ -43,7 +44,7 @@ function NotificationDropdown() {
   const visit = (item: Item) => {
     setOpen(false);
     if (!item.read) read(`${item._id}/read`);
-    router.push(item.link);
+    router.push(appLink(item.link));
   };
 
   return (

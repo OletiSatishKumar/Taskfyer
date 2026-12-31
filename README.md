@@ -19,7 +19,7 @@ Taskfyer is a task manager for one person and for small teams, built on the MERN
 6. [API reference](#api-reference)
 7. [Data model](#data-model)
 8. [Run it on your machine](#run-it-on-your-machine)
-9. [Deployment and CI](#deployment-and-ci)
+9. [Deployment](#deployment)
 10. [Project structure](#project-structure)
 11. [Current limitations](#current-limitations)
 
@@ -35,7 +35,7 @@ Taskfyer is a task manager for one person and for small teams, built on the MERN
 | Login | JSON Web Token in an HTTP-only cookie, passwords hashed with bcrypt |
 | Email | Nodemailer over Outlook 365 SMTP, Handlebars templates |
 | Live updates | Server-Sent Events (SSE) |
-| Delivery | Docker, Docker Compose, Caddy (HTTPS), GitHub Actions |
+| Delivery | Docker, Docker Compose, Caddy (HTTPS) |
 
 ## Architecture
 
@@ -69,8 +69,9 @@ The browser calls the API directly. In production, Caddy puts both behind one do
 
 - Create, edit and delete tasks, or delete all of them at once.
 - Each task has a title, description, priority (Low, Medium, High), due date and status (To Do, In Progress, Done).
-- Search by title and filter by priority.
-- Views: **My deck**, **Open issues**, **Done issues**, **Overdue**.
+- Tasks show as sticky notes, coloured by priority: pink (high), yellow (medium), blue (low).
+- Search, filter and sort them, or find anything with `Ctrl`/`⌘` + `K`.
+- Views: **Overview**, **My Tasks** (list, board or calendar), **My Deck**, **Calendar**, and the status pages **To Do**, **In Progress**, **Completed** and **Overdue**.
 - Only you can see your personal tasks.
 
 ### 3. Team projects
@@ -79,7 +80,7 @@ The browser calls the API directly. In production, Caddy puts both behind one do
 - Invite people with a link. Opening it sends a **request to join**, which the owner approves or declines.
 - The owner can reset the link, remove members and delete the project.
 - Members can leave a project.
-- **Team lanes** board: one row per member and one for unassigned tasks. Drag a card onto a person to hand it over.
+- **Board** tab: one row per member and one for unassigned tasks. Drag a card onto a person to hand it over.
 
 ### 4. Chat and files
 
@@ -108,8 +109,8 @@ The bell updates without reloading. You can also turn on desktop alerts, which a
 ### On your own
 
 1. Open the app and click **Sign up**, then log in.
-2. Click **+ Create** and fill in the title, details, status, due date and priority.
-3. Go to **My deck**. The most urgent card is in front: late tasks first, then started ones, then by priority.
+2. Open **My Tasks** and click **Add task** (or press `N` on any page), then fill in the title, details, status, due date and priority.
+3. Go to **My Deck**. The most urgent card is in front: late tasks first, then started ones, then by priority.
 4. Use the buttons under the card, or drag it:
 
 | Action | Button | Drag |
@@ -119,60 +120,63 @@ The bell updates without reloading. You can also turn on desktop alerts, which a
 | Start or pause | **Start** / **Pause** | |
 | Change it | **Edit** | |
 
-5. Check **Open issues**, **Done issues** and **Overdue** in the left menu.
+5. Check **To Do**, **In Progress**, **Completed** and **Overdue** in the left menu.
 
 ### With a team
 
 1. Open **Projects** and click **New project**.
 2. Copy the **invite link** and send it to your teammates.
 3. They open it, log in and click **Ask to join**.
-4. **Approve** them in the project's left menu.
+4. **Approve** them in the project's **Team** tab.
 5. Add tasks on the board and assign them, or drag cards between people.
-6. Talk in `#general`, add channels with **+**, or click a member's name for a private message.
+6. Talk in `#general`, add channels with **+** in the **Channels** tab, or click a member's name for a private message.
 
 ---
 
 ## What the UI looks like
 
-The app has a light theme with blue and purple accents and animated transitions.
+A light theme with an indigo accent. Task cards look like paper notes, and pages, cards and the menu are animated. Animations are switched off when your system asks for reduced motion.
 
 ### Common layout
 
 ```
-+--------------------------------------------------------------------+
-| Logo   Your work   Projects   [+ Create]           bell  links  me |
-+-------------+------------------------------------------------------+
-| My deck     |                                                      |
-| Open issues |                                                      |
-| Done issues |                    page content                      |
-| Overdue     |                                                      |
-| Projects    |                                                      |
-|             |                                                      |
-| Delete all  |                                                      |
-| Log out     |                                                      |
-+-------------+------------------------------------------------------+
++---------------+----------------------------------------------------+
+| Logo          | breadcrumb             search   bell   account     |
+|               +----------------------------------------------------+
+| Workspace     |                                                    |
+| Task status   |                                                    |
+| Team          |                    page content                    |
+| Personal      |                                                    |
+|               |                                                    |
+| you           |                                                    |
++---------------+----------------------------------------------------+
 ```
 
-The left menu can be collapsed to icons, and does so by itself inside a project. Task forms and the profile open as panels that slide in from the right.
+The left menu can be collapsed to icons. On a phone it opens as a drawer, with a tab bar along the bottom. Task forms slide in from the right.
 
 ### Pages
 
 | Route | Page | Login needed |
 |---|---|---|
-| `/` | Landing page for visitors, **My deck** when logged in | no |
+| `/` | Landing page for visitors, **Overview** when logged in | no |
 | `/login`, `/register` | Log in and sign up | no |
 | `/forgot-password`, `/reset-password/[token]` | Password recovery | no |
 | `/verify-email/[token]` | Email verification | no |
-| `/pending`, `/completed`, `/overdue` | Task lists | yes |
+| `/tasks` | My Tasks: list, board or calendar | yes |
+| `/deck` | My Deck | yes |
+| `/calendar` | Month, week and day | yes |
+| `/pending`, `/in-progress`, `/completed`, `/overdue` | Tasks by status | yes |
 | `/projects` | Your projects | yes |
-| `/projects/[projectId]` | Board, channels and private chats | yes |
+| `/projects/[projectId]` | Board, channels, team and settings | yes |
+| `/messages` | Chats across your projects | yes |
+| `/profile`, `/settings` | Your account and preferences | yes |
 | `/join/[token]` | Accept an invitation | yes |
 
 ### Screenshots
 
 All names and tasks shown are sample data.
 
-**Log in.** A blue brand panel on the left, the form on the right.
+**Log in**
 
 ![Log in](docs/screenshots/login.png)
 
@@ -180,17 +184,29 @@ All names and tasks shown are sample data.
 
 ![Sign up](docs/screenshots/register.png)
 
-**My deck.** One task at a time, a progress ring, and the queue along the bottom.
+**Overview.** Task counts, what is due, progress and recent team activity.
 
-![My deck](docs/screenshots/my-deck.png)
+![Overview](docs/screenshots/overview.png)
 
-**Open issues.** Square cards grouped into Late, Today, Coming up, No date and Finished.
+**My Tasks.** Every task as a sticky note.
 
-![Open issues](docs/screenshots/open-issues.png)
+![My Tasks](docs/screenshots/tasks.png)
 
-**Done issues**
+**Task board.** Drag a note to change its status.
 
-![Done issues](docs/screenshots/done-issues.png)
+![Task board](docs/screenshots/task-board.png)
+
+**Calendar.** The month, with the chosen day's notes underneath.
+
+![Calendar](docs/screenshots/calendar.png)
+
+**My Deck.** One task at a time, with the queue beside it.
+
+![My Deck](docs/screenshots/my-deck.png)
+
+**Completed**
+
+![Completed](docs/screenshots/completed.png)
 
 **Overdue**
 
@@ -200,7 +216,7 @@ All names and tasks shown are sample data.
 
 ![Projects](docs/screenshots/projects.png)
 
-**Team board.** A lane for each member, with their progress.
+**Team board.** A lane for each member.
 
 ![Team board](docs/screenshots/team-board.png)
 
@@ -346,7 +362,7 @@ Open <http://localhost:3000>.
 
 ---
 
-## Deployment and CI
+## Deployment
 
 ### Production with Docker Compose
 
@@ -363,12 +379,6 @@ docker compose -f deploy/docker-compose.yaml up -d --build
 ```
 
 Backups, scaling and email settings are described in [deploy/README.md](deploy/README.md).
-
-### GitHub Actions
-
-[.github/workflows/ci-build.yml](.github/workflows/ci-build.yml) runs on pushes to `master`, `dev` and `prod`, and on pull requests. It builds the frontend and backend images, pushes them to Docker Hub, and writes the new tags into the Helm values of the `TaskManager_MERN_Infra_3` repository.
-
-It needs these secrets: `DOCKERHUB_USERNAME`, `DOCKERHUB_PASSWORD`, `FRONTEND_ENV`, `GH_TOKEN`.
 
 ---
 
@@ -389,12 +399,11 @@ TaskManager_MERN/
 ├── client/
 │   ├── app/                   # pages and components
 │   ├── context/               # user, task and live-event state
-│   ├── hooks/                 # redirect and layout hooks
+│   ├── hooks/                 # data, task and layout hooks
 │   ├── providers/             # app-wide wrappers
-│   └── utils/                 # helpers, types, animations
+│   └── utils/                 # helpers and types
 ├── deploy/                    # production Docker Compose and Caddy
 ├── docs/screenshots/          # images used in this file
-├── .github/workflows/         # CI
 ├── docker-compose.yaml        # older development setup
 └── Dockerfile                 # older single-image build
 ```

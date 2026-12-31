@@ -12,13 +12,14 @@ import { API, errorMessage } from "@/utils/api";
 import { Project } from "@/utils/types";
 import axios from "axios";
 import { Columns3, Hash, Settings, Users } from "lucide-react";
-import { useRouter } from "next/navigation";
-import React, { useCallback, useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import React, { Suspense, useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
 interface Props {
-  params: { projectId: string };
-  searchParams: { view?: string; task?: string };
+  projectId: string;
+  initialView?: string;
+  task?: string;
 }
 
 const tabs = [
@@ -28,7 +29,7 @@ const tabs = [
   { id: "settings", label: "Settings", icon: Settings },
 ];
 
-function Workspace({ params: { projectId }, searchParams }: Props) {
+function Workspace({ projectId, initialView, task }: Props) {
   const userId: string = useUserContext().user._id;
   const router = useRouter();
   const listen = useEvents();
@@ -36,13 +37,13 @@ function Workspace({ params: { projectId }, searchParams }: Props) {
 
   const [project, setProject] = useState<Project | null>(null);
   // a tab name, or a channel id
-  const [view, setView] = useState(searchParams.view ?? "tasks");
+  const [view, setView] = useState(initialView ?? "tasks");
   const base = `${API}/projects/${projectId}`;
 
   // a clicked notification can change the view of an open page
   useEffect(() => {
-    if (searchParams.view) setView(searchParams.view);
-  }, [searchParams.view, searchParams.task]);
+    if (initialView) setView(initialView);
+  }, [initialView, task]);
 
   const load = useCallback(async () => {
     try {
@@ -65,7 +66,7 @@ function Workspace({ params: { projectId }, searchParams }: Props) {
 
   const channel = project.channels.find((c) => c._id === view);
   const tab = tabs.some((t) => t.id === view) ? view : "channels";
-  const inviteLink = project.inviteToken ? `${window.location.origin}/join/${project.inviteToken}` : "";
+  const inviteLink = project.inviteToken ? `${window.location.origin}/join?token=${project.inviteToken}` : "";
 
   const run = async (action: () => Promise<void>) => {
     try {
@@ -153,7 +154,7 @@ function Workspace({ params: { projectId }, searchParams }: Props) {
         </div>
       ) : (
         <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4 md:px-8">
-          {tab === "tasks" && <TeamBoard project={project} userId={userId} highlight={searchParams.task} />}
+          {tab === "tasks" && <TeamBoard project={project} userId={userId} highlight={task} />}
           {tab === "team" && (
             <TeamPanel project={project} inviteLink={inviteLink} onAnswer={answer} onMessage={openDirect} onCopy={copyInvite} onRemove={(id, name) => remove(id, `Remove ${name} from this project?`, "Remove")} />
           )}
@@ -193,10 +194,28 @@ function Workspace({ params: { projectId }, searchParams }: Props) {
   );
 }
 
-export default function ProjectPage(props: Props) {
+function ProjectRoute() {
+  const params = useSearchParams();
+  const router = useRouter();
+  const projectId = params.get("id") ?? "";
+
+  useEffect(() => {
+    if (!projectId) router.replace("/projects");
+  }, [projectId, router]);
+
+  if (!projectId) return null;
+
   return (
     <Protected>
-      <Workspace key={props.params.projectId} {...props} />
+      <Workspace key={projectId} projectId={projectId} initialView={params.get("view") ?? undefined} task={params.get("task") ?? undefined} />
     </Protected>
+  );
+}
+
+export default function ProjectPage() {
+  return (
+    <Suspense>
+      <ProjectRoute />
+    </Suspense>
   );
 }

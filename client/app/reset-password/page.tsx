@@ -1,11 +1,13 @@
 "use client";
+import { useSearchParams } from "next/navigation";
 import AuthField, { SubmitButton, authLink, passwordError } from "@/app/Components/auth/AuthField/AuthField";
 import AuthShell from "@/app/Components/auth/AuthShell/AuthShell";
 import { useUserContext } from "@/context/userContext";
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { Suspense, useState } from "react";
 
-function ResetPasswordPage({ params: { resetToken } }: { params: { resetToken: string } }) {
+function ResetPasswordPage() {
+  const resetToken = useSearchParams().get("token") ?? "";
   const { resetPassword } = useUserContext();
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -33,4 +35,10 @@ function ResetPasswordPage({ params: { resetToken } }: { params: { resetToken: s
   );
 }
 
-export default ResetPasswordPage;
+export default function Page() {
+  return (
+    <Suspense>
+      <ResetPasswordPage />
+    </Suspense>
+  );
+}

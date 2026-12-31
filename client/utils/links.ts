@@ -1,0 +1,3 @@
+// notifications are saved as /projects/<id>?..., the page lives at /projects/view?id=<id>&...
+export const appLink = (link: string) =>
+  link.replace(/^\/projects\/([^/?]+)\??/, "/projects/view?id=$1&").replace(/&$/, "");

@@ -1,4 +1,5 @@
 "use client";
+import { appLink } from "@/utils/links";
 import { useTasks } from "@/context/taskContext";
 import { useUserContext } from "@/context/userContext";
 import useNotifications from "@/hooks/useNotifications";
@@ -172,7 +173,7 @@ function Overview() {
               <ul>
                 {items.slice(0, 5).map((item) => (
                   <li key={item._id}>
-                    <Link href={item.link} className="flex gap-3 px-4 py-2.5 hover:bg-slate-50">
+                    <Link href={appLink(item.link)} className="flex gap-3 px-4 py-2.5 hover:bg-slate-50">
                       <Activity size={15} className="mt-0.5 flex-shrink-0 text-slate-400" />
                       <span className="min-w-0">
                         <span className="block break-words text-sm text-slate-700">{item.text}</span>

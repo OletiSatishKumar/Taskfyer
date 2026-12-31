@@ -36,7 +36,7 @@ function Shell({ children }: { children: React.ReactNode }) {
   // on a project page a new task goes into that project
   const create = () => {
     setDrawer(false);
-    const project = pathname.match(/^\/projects\/([^/]+)/)?.[1];
+    const project = pathname === "/projects/view" ? new URLSearchParams(window.location.search).get("id") : null;
     openModalForAdd(project ? { projectId: project } : {});
   };
 

@@ -1,10 +1,12 @@
 "use client";
+import { useSearchParams } from "next/navigation";
 import { SubmitButton } from "@/app/Components/auth/AuthField/AuthField";
 import AuthShell from "@/app/Components/auth/AuthShell/AuthShell";
 import { useUserContext } from "@/context/userContext";
-import React, { useState } from "react";
+import React, { Suspense, useState } from "react";
 
-function VerifyEmailPage({ params: { verificationToken } }: { params: { verificationToken: string } }) {
+function VerifyEmailPage() {
+  const verificationToken = useSearchParams().get("token") ?? "";
   const { verifyUser } = useUserContext();
   const [busy, setBusy] = useState(false);
 
@@ -25,4 +27,10 @@ function VerifyEmailPage({ params: { verificationToken } }: { params: { verifica
   );
 }
 
-export default VerifyEmailPage;
+export default function Page() {
+  return (
+    <Suspense>
+      <VerifyEmailPage />
+    </Suspense>
+  );
+}

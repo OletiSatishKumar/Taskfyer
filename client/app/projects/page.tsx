@@ -25,7 +25,7 @@ function NewProject({ onClose }: { onClose: () => void }) {
     setSaving(true);
     try {
       const res = await axios.post(`${API}/projects`, { name, description });
-      router.push(`/projects/${res.data._id}`);
+      router.push(`/projects/view?id=${res.data._id}`);
     } catch (error) {
       toast.error(errorMessage(error));
       setSaving(false);

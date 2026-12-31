@@ -4,8 +4,8 @@ import { useUserContext } from "@/context/userContext";
 import useRedirect from "@/hooks/useUserRedirect";
 import { API, errorMessage } from "@/utils/api";
 import axios from "axios";
-import { useRouter } from "next/navigation";
-import React, { useCallback, useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import React, { Suspense, useCallback, useEffect, useState } from "react";
 
 interface Invite {
   projectId: string;
@@ -16,7 +16,8 @@ interface Invite {
   pending: boolean;
 }
 
-function JoinPage({ params: { token } }: { params: { token: string } }) {
+function JoinPage() {
+  const token = useSearchParams().get("token") ?? "";
   const userId = useUserContext().user._id;
   const router = useRouter();
   const listen = useEvents();
@@ -25,7 +26,7 @@ function JoinPage({ params: { token } }: { params: { token: string } }) {
 
   // remember the link, so logging in brings the visitor back here
   useEffect(() => {
-    sessionStorage.setItem("afterLogin", `/join/${token}`);
+    sessionStorage.setItem("afterLogin", `/join?token=${token}`);
   }, [token]);
   useRedirect("/login");
 
@@ -49,7 +50,7 @@ function JoinPage({ params: { token } }: { params: { token: string } }) {
   const accept = async () => {
     try {
       const res = await axios.post(`${API}/invites/${token}/accept`);
-      if (res.data.status === "member") router.push(`/projects/${res.data.projectId}`);
+      if (res.data.status === "member") router.push(`/projects/view?id=${res.data.projectId}`);
       else load();
     } catch (err) {
       setError(errorMessage(err));
@@ -76,7 +77,7 @@ function JoinPage({ params: { token } }: { params: { token: string } }) {
               <button
                 type="button"
                 className="btn-primary mt-6"
-                onClick={invite.alreadyMember ? () => router.push(`/projects/${invite.projectId}`) : accept}
+                onClick={invite.alreadyMember ? () => router.push(`/projects/view?id=${invite.projectId}`) : accept}
               >
                 {invite.alreadyMember ? "Open project" : "Ask to join"}
               </button>
@@ -88,4 +89,10 @@ function JoinPage({ params: { token } }: { params: { token: string } }) {
   );
 }
 
-export default JoinPage;
+export default function Page() {
+  return (
+    <Suspense>
+      <JoinPage />
+    </Suspense>
+  );
+}
