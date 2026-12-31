@@ -14,7 +14,7 @@ export function ProjectProgress({ tasks }: { tasks: { completed: boolean }[] }) 
         <span className="font-semibold text-slate-700">{percent}%</span>
       </div>
       <div className="h-1.5 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100} aria-label="Project progress">
-        <div className="grow h-full rounded-full bg-indigo-600" style={{ width: `${percent}%` }} />
+        <div className="grow h-full rounded-full bg-emerald-700" style={{ width: `${percent}%` }} />
       </div>
     </div>
   );
@@ -29,14 +29,14 @@ function ProjectCard({ project, userId }: { project: TeamProject; userId: string
   const active = lastActivity(project);
 
   return (
-    <Link href={`/projects/view?id=${project._id}`} className="card lift flex min-w-0 flex-col gap-4 p-4 hover:border-indigo-300">
+    <Link href={`/projects/view?id=${project._id}`} className="card lift flex min-w-0 flex-col gap-2.5 p-3 hover:border-emerald-300">
       <div className="flex items-start gap-3">
-        <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-sm bg-indigo-50 text-base font-bold uppercase text-indigo-600">
+        <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-sm bg-emerald-50 text-base font-bold uppercase text-emerald-600">
           {project.name.charAt(0)}
         </span>
         <div className="min-w-0 flex-1">
           <h2 className="truncate text-base font-semibold text-slate-900">{project.name}</h2>
-          <p className="line-clamp-2 h-10 break-words text-sm text-slate-500">{project.description || "No description."}</p>
+          <p className="line-clamp-1 break-words text-sm text-slate-500">{project.description || "No description."}</p>
         </div>
       </div>
       <ProjectProgress tasks={project.tasks} />
@@ -47,7 +47,7 @@ function ProjectCard({ project, userId }: { project: TeamProject; userId: string
         </span>
         <AvatarStack people={project.members} />
       </div>
-      <p className="border-t border-slate-100 pt-3 text-xs text-slate-400">
+      <p className="border-t border-slate-100 pt-2 text-xs text-slate-400">
         {active ? `Last task update ${moment(active).fromNow()}` : "No tasks yet"}
       </p>
     </Link>

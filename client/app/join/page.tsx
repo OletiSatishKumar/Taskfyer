@@ -70,7 +70,7 @@ function JoinPage() {
             <h1 className="my-2 break-words text-2xl font-bold">{invite.name}</h1>
             <p className="break-words text-sm text-slate-500">{invite.description}</p>
             {invite.pending && !invite.alreadyMember ? (
-              <p className="mt-6 rounded-sm bg-indigo-50 p-3 text-sm font-medium text-indigo-700">
+              <p className="mt-6 rounded-sm bg-emerald-50 p-3 text-sm font-medium text-emerald-700">
                 Request sent. Waiting for {invite.invitedBy} to approve it.
               </p>
             ) : (

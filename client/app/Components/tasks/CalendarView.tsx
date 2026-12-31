@@ -81,9 +81,9 @@ function CalendarView({ tasks, onAdd }: { tasks: Task[]; onAdd: (day: string) =>
                 const shown = mode === "week" ? list : list.slice(0, 3);
                 const outside = mode === "month" && !day.isSame(date, "month");
                 return (
-                  <div key={key} onClick={() => setSelected(key)} className={`group min-w-0 cursor-pointer p-1 md:p-1.5 ${mode === "week" ? "min-h-[4rem] md:min-h-[20rem]" : "min-h-[3.5rem] md:min-h-[7rem]"} ${outside ? "bg-slate-50" : "bg-white"} ${key === selected ? "ring-2 ring-inset ring-indigo-400" : ""}`}>
+                  <div key={key} onClick={() => setSelected(key)} className={`group min-w-0 cursor-pointer p-1 md:p-1.5 ${mode === "week" ? "min-h-[4rem] md:min-h-[20rem]" : "min-h-[3.5rem] md:min-h-[7rem]"} ${outside ? "bg-slate-50" : "bg-white"} ${key === selected ? "ring-2 ring-inset ring-emerald-400" : ""}`}>
                     <div className="flex items-center justify-between">
-                      <button type="button" aria-label={`${day.format("D MMMM")}, ${list.length} tasks`} aria-pressed={key === selected} className={`flex h-6 min-w-[1.5rem] items-center justify-center rounded-full px-1 text-xs font-medium ${key === today() ? "bg-indigo-600 text-white" : outside ? "text-slate-400" : "text-slate-700"}`}>
+                      <button type="button" aria-label={`${day.format("D MMMM")}, ${list.length} tasks`} aria-pressed={key === selected} className={`flex h-6 min-w-[1.5rem] items-center justify-center rounded-full px-1 text-xs font-medium ${key === today() ? "bg-emerald-700 text-white" : outside ? "text-slate-400" : "text-slate-700"}`}>
                         {mode === "week" ? <><span className="mr-1 md:hidden">{day.format("ddd")}</span>{day.date()}</> : day.date()}
                       </button>
                       <button type="button" onClick={(e) => { e.stopPropagation(); onAdd(key); }} aria-label={`Add task on ${day.format("D MMMM")}`} className="hidden h-6 w-6 items-center justify-center rounded text-slate-400 hover:bg-slate-100 focus:opacity-100 md:flex md:opacity-0 md:group-hover:opacity-100">

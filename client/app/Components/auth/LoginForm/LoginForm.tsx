@@ -34,7 +34,7 @@ function LoginForm() {
   return (
     <form noValidate className="flex flex-col gap-4" onSubmit={submit}>
       <FormError>{failed}</FormError>
-      {mustChange && <p role="status" className="rounded-sm bg-indigo-50 px-3 py-2 text-sm text-indigo-700">Choose a new password to finish signing in.</p>}
+      {mustChange && <p role="status" className="rounded-sm bg-emerald-50 px-3 py-2 text-sm text-emerald-700">Choose a new password to finish signing in.</p>}
       <AuthField id="email" icon={Mail} label="Email" type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={(e) => handlerUserInput("email")(e)} error={tried ? emailError(email) : ""} />
       <AuthField id="password" icon={Lock} label={mustChange ? "Generated password (from the email)" : "Password"} type="password" autoComplete="current-password" placeholder="Your password" value={password} onChange={(e) => handlerUserInput("password")(e)} error={tried && !password ? "Enter your password." : ""} />
       {mustChange && <AuthField id="newPassword" icon={Lock} label="New password" type="password" autoComplete="new-password" placeholder="At least 6 characters" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} error={tried ? newError : ""} />}

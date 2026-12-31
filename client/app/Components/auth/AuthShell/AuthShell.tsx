@@ -18,12 +18,6 @@ const features = [
   { icon: BellRing, title: "Never miss out", text: "Get notified when something needs you." },
 ];
 
-const glows = [
-  "-bottom-32 -left-32 bg-[#a855c7]/45",
-  "-right-24 -top-32 bg-[#4f8fd6]/40",
-  "-bottom-40 right-0 bg-[#14b8a6]/35",
-];
-
 const slide = (delay: number) => ({
   initial: { opacity: 0, x: -32 },
   animate: { opacity: 1, x: 0 },
@@ -32,17 +26,7 @@ const slide = (delay: number) => ({
 
 function Showcase() {
   return (
-    <aside className="relative isolate hidden w-[53%] flex-col justify-between gap-10 overflow-hidden bg-gradient-to-br from-[#252250] via-[#3d2f86] to-[#227a85] px-12 py-12 text-white lg:flex xl:px-16">
-      {glows.map((glow, i) => (
-        <motion.span
-          key={glow}
-          aria-hidden
-          className={`absolute -z-10 h-[26rem] w-[26rem] rounded-full blur-3xl ${glow}`}
-          animate={{ x: [0, i % 2 ? -70 : 70, 0], y: [0, i ? 50 : -60, 0], scale: [1, 1.2, 1] }}
-          transition={{ duration: 9 + i * 3, repeat: Infinity, ease: "easeInOut" }}
-        />
-      ))}
-
+    <aside className="relative isolate hidden w-[53%] flex-col justify-between gap-10 overflow-hidden bg-emerald-900 px-12 py-12 text-white lg:flex xl:px-16">
       <motion.div {...slide(0)}>
         <Link href="/" className="inline-flex items-center gap-4 text-3xl font-bold">
           <span className="rounded-2xl bg-white p-2 shadow-lg">
@@ -99,15 +83,15 @@ function AuthShell({ title, subtitle, footer, children }: Props) {
             initial={{ opacity: 0, y: 40, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ type: "spring", stiffness: 100, damping: 15 }}
-            className="w-full max-w-[30rem] rounded-2xl bg-white p-6 shadow-xl shadow-slate-900/5 sm:px-8"
+            className="w-full max-w-[30rem] rounded-2xl bg-white p-5 shadow-xl shadow-slate-900/5 sm:px-8"
           >
             <div className="stagger text-center">
-              <Image src="/logo.png" width={44} height={44} alt="" className="bob mx-auto h-11 w-11" priority />
-              <h1 className="mt-3 text-2xl font-bold tracking-tight">{title}</h1>
+              <Image src="/logo.png" width={36} height={36} alt="" className="bob mx-auto h-9 w-9" priority />
+              <h1 className="mt-2 text-xl font-bold tracking-tight">{title}</h1>
               {subtitle && <p className="mt-1 text-sm text-slate-500">{subtitle}</p>}
             </div>
-            <div className="mt-5">{children}</div>
-            {footer && <p className="mt-5 border-t border-slate-100 pt-4 text-center text-sm text-slate-500">{footer}</p>}
+            <div className="mt-4">{children}</div>
+            {footer && <p className="mt-4 border-t border-slate-100 pt-3 text-center text-sm text-slate-500">{footer}</p>}
           </motion.div>
         </div>
       </section>

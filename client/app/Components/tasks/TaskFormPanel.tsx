@@ -1,4 +1,6 @@
 "use client";
+import DatePicker from "../ui/DatePicker";
+import Select from "../ui/Select";
 import useTaskActions from "@/hooks/useTaskActions";
 import useWorkspace, { workspaceChanged } from "@/hooks/useWorkspace";
 import { useTasks } from "@/context/taskContext";
@@ -123,24 +125,20 @@ function Panel({ source }: { source: any }) {
             <div className="grid grid-cols-2 gap-3">
               <label className="label">
                 Priority
-                <select className="input" value={values.priority} onChange={(e) => set({ priority: e.target.value })}>
-                  {priorities.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
-                </select>
+                <Select value={values.priority} onChange={(priority) => set({ priority })} options={priorities} />
               </label>
               <label className="label">
                 Status
-                <select className="input" value={values.status} onChange={(e) => set({ status: e.target.value as Status })}>
-                  {statuses.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
-                </select>
+                <Select value={values.status} onChange={(status) => set({ status: status as Status })} options={statuses} />
               </label>
             </div>
             <label className="label">
               Due date
-              <input className="input" type="date" value={values.dueDate} onChange={(e) => set({ dueDate: e.target.value })} />
+              <DatePicker value={values.dueDate} onChange={(dueDate) => set({ dueDate })} />
             </label>
             <div className="flex flex-wrap gap-1.5">
               {quick.map((choice) => (
-                <button key={choice.label} type="button" aria-pressed={values.dueDate === choice.value} onClick={() => set({ dueDate: choice.value })} className={`h-7 rounded-full border px-3 text-xs font-medium ${values.dueDate === choice.value ? "border-indigo-200 bg-indigo-50 text-indigo-700" : "border-slate-200 text-slate-600 hover:bg-slate-50"}`}>
+                <button key={choice.label} type="button" aria-pressed={values.dueDate === choice.value} onClick={() => set({ dueDate: choice.value })} className={`h-7 rounded-full border px-3 text-xs font-medium ${values.dueDate === choice.value ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-slate-200 text-slate-600 hover:bg-slate-50"}`}>
                   {choice.label}
                 </button>
               ))}
@@ -151,20 +149,29 @@ function Panel({ source }: { source: any }) {
             <label className="label">
               Project
               {/* a task cannot move between projects once it exists */}
-              <select className="input disabled:bg-slate-50 disabled:text-slate-500" value={values.projectId} disabled={editing || Boolean(source.messageId)} onChange={(e) => set({ projectId: e.target.value, assignee: "" })}>
-                <option value="">Personal (only you)</option>
-                {projects.map((p) => <option key={p._id} value={p._id}>{p.name}</option>)}
-                {values.projectId && loading && <option value={values.projectId}>Loading…</option>}
-              </select>
+              <Select
+                value={values.projectId}
+                disabled={editing || Boolean(source.messageId)}
+                onChange={(projectId) => set({ projectId, assignee: "" })}
+                options={[
+                  { id: "", label: "Personal (only you)" },
+                  ...projects.map((p) => ({ id: p._id, label: p.name })),
+                  ...(values.projectId && loading ? [{ id: values.projectId, label: "Loading…" }] : []),
+                ]}
+              />
             </label>
             {values.projectId && (
               <label className="label">
                 Assignee
-                <select className="input" value={values.assignee} onChange={(e) => set({ assignee: e.target.value })}>
-                  <option value="">Unassigned</option>
-                  {members.map((m) => <option key={m._id} value={m._id}>{m.name}</option>)}
-                  {values.assignee && !members.some((m) => m._id === values.assignee) && <option value={values.assignee}>{source.assignee?.name ?? "Loading…"}</option>}
-                </select>
+                <Select
+                  value={values.assignee}
+                  onChange={(assignee) => set({ assignee })}
+                  options={[
+                    { id: "", label: "Unassigned" },
+                    ...members.map((m) => ({ id: m._id, label: m.name })),
+                    ...(values.assignee && !members.some((m) => m._id === values.assignee) ? [{ id: values.assignee, label: source.assignee?.name ?? "Loading…" }] : []),
+                  ]}
+                />
               </label>
             )}
           </Section>

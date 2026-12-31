@@ -6,14 +6,14 @@ export type Priority = "low" | "medium" | "high";
 
 export const statuses: { id: Status; label: string; badge: string; dot: string }[] = [
   { id: "todo", label: "To Do", badge: "bg-slate-100 text-slate-600", dot: "bg-slate-400" },
-  { id: "progress", label: "In Progress", badge: "bg-blue-50 text-blue-700", dot: "bg-blue-500" },
+  { id: "progress", label: "In Progress", badge: "bg-orange-50 text-orange-700", dot: "bg-orange-500" },
   { id: "done", label: "Completed", badge: "bg-emerald-50 text-emerald-700", dot: "bg-emerald-500" },
 ];
 
 export const priorities: { id: Priority; label: string; badge: string; dot: string; ring: string }[] = [
   { id: "high", label: "High", badge: "bg-red-50 text-red-700", dot: "bg-red-500", ring: "border-red-500 bg-red-50" },
   { id: "medium", label: "Medium", badge: "bg-amber-50 text-amber-700", dot: "bg-amber-500", ring: "border-amber-500 bg-amber-50" },
-  { id: "low", label: "Low", badge: "bg-sky-50 text-sky-700", dot: "bg-sky-500", ring: "border-slate-300 bg-white" },
+  { id: "low", label: "Low", badge: "bg-teal-50 text-teal-700", dot: "bg-teal-500", ring: "border-slate-300 bg-white" },
 ];
 
 export const priorityOf = (priority?: string) => priorities.find((p) => p.id === priority) ?? priorities[2];

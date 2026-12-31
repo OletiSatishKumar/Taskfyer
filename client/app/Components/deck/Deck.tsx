@@ -1,4 +1,5 @@
 "use client";
+import Select from "../ui/Select";
 import { useTasks } from "@/context/taskContext";
 import { descriptionOf, isLate, priorities, priorityOf, priorityRank, statusOf, statusPatch } from "@/utils/tasks";
 import { Task } from "@/utils/types";
@@ -31,7 +32,7 @@ function FocusCard({ task, onDone, onLater }: { task: Task; onDone: () => void; 
         if (info.offset.x > SWIPE) onDone();
         else if (info.offset.x < -SWIPE) onLater();
       }}
-      className={`relative flex min-h-[16rem] cursor-grab touch-pan-y flex-col overflow-hidden rounded-sm shadow-xl active:cursor-grabbing ${priorityOf(task.priority).id === "high" ? "bg-rose-200" : priorityOf(task.priority).id === "medium" ? "bg-amber-200" : "bg-sky-200"}`}
+      className={`relative flex min-h-[16rem] cursor-grab touch-pan-y flex-col overflow-hidden rounded-sm shadow-xl active:cursor-grabbing ${priorityOf(task.priority).id === "high" ? "bg-rose-200" : priorityOf(task.priority).id === "medium" ? "bg-amber-200" : "bg-teal-200"}`}
     >
       <span aria-hidden className={`h-1 ${priorityOf(task.priority).dot}`} />
       <div className="flex flex-1 flex-col p-6">
@@ -107,10 +108,7 @@ function Deck() {
           <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input className="input !pl-9" type="search" placeholder="Find a task" aria-label="Find a task" value={search} onChange={(e) => setSearch(e.target.value)} />
         </label>
-        <select className="input !w-auto" aria-label="Priority" value={priority} onChange={(e) => setPriority(e.target.value)}>
-          <option value="">All priorities</option>
-          {priorities.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
-        </select>
+        <Select className="!w-56" label="Priority" value={priority} onChange={setPriority} options={[{ id: "", label: "All priorities" }, ...priorities]} />
         {lastDone && (
           <button type="button" className="btn-secondary ml-auto" onClick={undo}>
             <Undo2 size={15} /> Undo done

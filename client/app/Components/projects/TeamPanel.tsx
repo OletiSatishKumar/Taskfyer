@@ -60,7 +60,7 @@ function TeamPanel({ project, onInvite, onAnswer, onMessage, onRemove }: Props) 
                 <p className="truncate text-sm font-medium">{m.name}{m._id === userId && <span className="font-normal text-slate-400"> (you)</span>}</p>
                 <p className="truncate text-xs text-slate-500">{m.email}</p>
               </div>
-              <span className={`badge ${m._id === project.owner ? "bg-indigo-50 text-indigo-700" : "bg-slate-100 text-slate-600"}`}>{m._id === project.owner ? "Owner" : "Member"}</span>
+              <span className={`badge ${m._id === project.owner ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600"}`}>{m._id === project.owner ? "Owner" : "Member"}</span>
               {m._id !== userId && (
                 <button type="button" className="btn-icon" onClick={() => onMessage(m._id)} aria-label={`Send ${m.name} a private message`} title="Private message">
                   <MessageSquare size={16} />

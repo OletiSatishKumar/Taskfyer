@@ -1,4 +1,5 @@
 "use client";
+import Select from "@/app/Components/ui/Select";
 import ProjectCard, { lastActivity } from "@/app/Components/projects/ProjectCard";
 import { progressOf } from "@/app/Components/projects/progress";
 import Overlay, { OverlayHeader } from "@/app/Components/ui/Overlay";
@@ -12,6 +13,19 @@ import { FolderKanban, Loader2, Plus, Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import toast from "react-hot-toast";
+
+const filterChoices = [
+  { id: "all", label: "All projects" },
+  { id: "owned", label: "Owned by me" },
+  { id: "joined", label: "Shared with me" },
+];
+
+const sortChoices = [
+  { id: "newest", label: "Sort: Newest" },
+  { id: "activity", label: "Sort: Recent activity" },
+  { id: "name", label: "Sort: Name" },
+  { id: "progress", label: "Sort: Progress" },
+];
 
 function NewProject({ onClose }: { onClose: () => void }) {
   const router = useRouter();
@@ -85,21 +99,12 @@ function Projects() {
           <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input className="input !pl-9" type="search" placeholder="Search projects" aria-label="Search projects" value={query} onChange={(e) => setQuery(e.target.value)} />
         </label>
-        <select className="input !w-auto" aria-label="Filter projects" value={filter} onChange={(e) => setFilter(e.target.value)}>
-          <option value="all">All projects</option>
-          <option value="owned">Owned by me</option>
-          <option value="joined">Shared with me</option>
-        </select>
-        <select className="input !w-auto" aria-label="Sort projects" value={sort} onChange={(e) => setSort(e.target.value)}>
-          <option value="newest">Sort: Newest</option>
-          <option value="activity">Sort: Recent activity</option>
-          <option value="name">Sort: Name</option>
-          <option value="progress">Sort: Progress</option>
-        </select>
+        <Select className="!w-56" label="Filter projects" value={filter} onChange={setFilter} options={filterChoices} />
+        <Select className="!w-56" label="Sort projects" value={sort} onChange={setSort} options={sortChoices} />
       </div>
 
       {loading ? (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"><Skeleton className="h-52" /><Skeleton className="h-52" /><Skeleton className="h-52" /></div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"><Skeleton className="h-40" /><Skeleton className="h-40" /><Skeleton className="h-40" /></div>
       ) : error ? (
         <div className="card">
           <EmptyState icon={FolderKanban} title="Could not load projects" text={error}>

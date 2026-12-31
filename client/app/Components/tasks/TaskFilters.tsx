@@ -1,4 +1,5 @@
 "use client";
+import Select from "../ui/Select";
 import { SortKey, priorities, statuses } from "@/utils/tasks";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import React, { useState } from "react";
@@ -19,6 +20,13 @@ const dueChoices = [
   { id: "today", label: "Due today" },
   { id: "week", label: "Next 7 days" },
   { id: "none", label: "No date" },
+];
+
+const sortChoices = [
+  { id: "due", label: "Sort: Due date" },
+  { id: "priority", label: "Sort: Priority" },
+  { id: "newest", label: "Sort: Newest" },
+  { id: "title", label: "Sort: Title" },
 ];
 
 interface Props {
@@ -47,10 +55,7 @@ function TaskFilters({ value, onChange, projects, lockStatus, lockDue, children 
   const select = (label: string, key: keyof Filters, options: { id: string; label: string }[], all?: string) => (
     <label className="label !gap-1 !text-xs !text-slate-500">
       {label}
-      <select className="input" value={value[key]} onChange={(e) => set({ [key]: e.target.value })}>
-        {all && <option value="">{all}</option>}
-        {options.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
-      </select>
+      <Select value={value[key]} onChange={(picked) => set({ [key]: picked })} options={all ? [{ id: "", label: all }, ...options] : options} />
     </label>
   );
 
@@ -63,14 +68,9 @@ function TaskFilters({ value, onChange, projects, lockStatus, lockDue, children 
         </label>
         <button type="button" className="btn-secondary" aria-expanded={open} onClick={() => setOpen(!open)}>
           <SlidersHorizontal size={15} /> Filter
-          {picked > 0 && <span className="badge !h-4 bg-indigo-600 !px-1.5 text-white">{picked}</span>}
+          {picked > 0 && <span className="badge !h-4 bg-emerald-700 !px-1.5 text-white">{picked}</span>}
         </button>
-        <select className="input !w-auto" aria-label="Sort by" value={value.sort} onChange={(e) => set({ sort: e.target.value as SortKey })}>
-          <option value="due">Sort: Due date</option>
-          <option value="priority">Sort: Priority</option>
-          <option value="newest">Sort: Newest</option>
-          <option value="title">Sort: Title</option>
-        </select>
+        <Select className="!w-56" label="Sort by" value={value.sort} onChange={(sort) => set({ sort: sort as SortKey })} options={sortChoices} />
         {children && <div className="ml-auto">{children}</div>}
       </div>
 
@@ -86,7 +86,7 @@ function TaskFilters({ value, onChange, projects, lockStatus, lockDue, children 
       {active.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5">
           {active.map((filter) => (
-            <button key={filter.key} type="button" onClick={() => set(filter.clear)} className="badge !h-6 bg-indigo-50 text-indigo-700 hover:bg-indigo-100" aria-label={`Remove filter ${filter.label}`}>
+            <button key={filter.key} type="button" onClick={() => set(filter.clear)} className="badge !h-6 bg-emerald-50 text-emerald-700 hover:bg-emerald-100" aria-label={`Remove filter ${filter.label}`}>
               {filter.label} <X size={12} />
             </button>
           ))}

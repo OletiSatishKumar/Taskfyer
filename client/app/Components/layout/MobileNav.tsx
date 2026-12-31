@@ -21,7 +21,7 @@ function MobileNav({ onMore }: { onMore: () => void }) {
       {tabs.map(({ label, href, icon: Icon }) => {
         const active = isActive(pathname, href);
         return (
-          <Link key={href} href={href} aria-current={active ? "page" : undefined} className={`${tab} ${active ? "text-indigo-600" : "text-slate-500"}`}>
+          <Link key={href} href={href} aria-current={active ? "page" : undefined} className={`${tab} ${active ? "text-emerald-600" : "text-slate-500"}`}>
             <Icon size={19} />
             {label}
           </Link>

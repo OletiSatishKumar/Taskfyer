@@ -101,7 +101,7 @@ function CommandSearch({ onClose }: { onClose: () => void }) {
           return (
             <React.Fragment key={`${result.group}-${result.id}`}>
               {result.group !== results[i - 1]?.group && <p className="px-2 pb-1 pt-2 text-xs font-semibold text-slate-400">{result.group}</p>}
-              <button id={`result-${i}`} type="button" onClick={() => choose(result)} onMouseMove={() => setIndex(i)} className={`flex w-full items-center gap-3 rounded-sm px-2 py-2 text-left text-sm ${i === index ? "bg-indigo-50 text-indigo-700" : "text-slate-700"}`}>
+              <button id={`result-${i}`} type="button" onClick={() => choose(result)} onMouseMove={() => setIndex(i)} className={`flex w-full items-center gap-3 rounded-sm px-2 py-2 text-left text-sm ${i === index ? "bg-emerald-50 text-emerald-700" : "text-slate-700"}`}>
                 <Icon size={16} className="flex-shrink-0 opacity-70" />
                 <span className="min-w-0 flex-1 truncate">{result.title}</span>
                 <span className="max-w-[40%] flex-shrink-0 truncate text-xs text-slate-400">{result.note}</span>

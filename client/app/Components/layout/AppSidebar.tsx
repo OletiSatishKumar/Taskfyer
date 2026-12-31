@@ -87,14 +87,14 @@ function AppSidebar({ collapsed, onToggle, onNavigate }: Props) {
                       onClick={onNavigate}
                       aria-label={item.label}
                       aria-current={active ? "page" : undefined}
-                      className={`group relative isolate flex h-9 items-center gap-3 rounded-sm text-sm font-medium transition-colors ${collapsed ? "justify-center" : "px-2.5"} ${active ? "text-indigo-700" : "text-slate-600 hover:bg-slate-200/60 hover:text-slate-900"}`}
+                      className={`group relative isolate flex h-9 items-center gap-3 rounded-sm text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-emerald-400 ${collapsed ? "justify-center" : "px-2.5"} ${active ? "text-emerald-700" : "text-slate-600 hover:bg-slate-200/60 hover:text-slate-900"}`}
                       {...tooltip(item.label)}
                     >
-                      {active && <motion.span layoutId="active" aria-hidden className="absolute inset-0 -z-10 rounded-sm bg-indigo-100" transition={{ type: "spring", stiffness: 420, damping: 32 }} />}
+                      {active && <motion.span layoutId="active" aria-hidden className="absolute inset-0 -z-10 rounded-sm bg-emerald-100" transition={{ type: "spring", stiffness: 420, damping: 32 }} />}
                       <Icon size={18} className="flex-shrink-0 transition-transform group-hover:-rotate-12 group-hover:scale-125" />
                       {!collapsed && <span className="truncate">{item.label}</span>}
                       {!collapsed && count > 0 && (
-                        <span className={`ml-auto text-xs ${item.label === "Overdue" ? "font-semibold text-red-600" : active ? "text-indigo-600" : "text-slate-400"}`}>{count}</span>
+                        <span className={`ml-auto text-xs ${item.label === "Overdue" ? "font-semibold text-red-600" : active ? "text-emerald-600" : "text-slate-400"}`}>{count}</span>
                       )}
                     </Link>
                   </li>

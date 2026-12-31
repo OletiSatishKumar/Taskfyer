@@ -51,7 +51,7 @@ function ChatWorkspace({ projects, selected, onSelect, onChange, showNames }: Pr
   };
 
   const row = (active: boolean) =>
-    `flex h-9 w-full items-center gap-2.5 rounded-sm px-2 text-left text-sm ${active ? "bg-indigo-100/70 font-medium text-indigo-700" : "text-slate-600 hover:bg-slate-200/60"}`;
+    `flex h-9 w-full items-center gap-2.5 rounded-sm px-2 text-left text-sm ${active ? "bg-emerald-100/70 font-medium text-emerald-700" : "text-slate-600 hover:bg-slate-200/60"}`;
 
   return (
     <div className="card flex h-full min-h-0 overflow-hidden">
