@@ -1,9 +1,10 @@
 "use client";
 import { useUserContext } from "@/context/userContext";
 import { Project } from "@/utils/types";
-import { MessageSquare, Send } from "lucide-react";
+import { MessageSquare, Send, UserPlus } from "lucide-react";
 import React from "react";
 import Avatar from "../ui/Avatar";
+import Overlay, { OverlayHeader } from "../ui/Overlay";
 
 interface Props {
   project: Project;
@@ -18,6 +19,7 @@ function TeamPanel({ project, onInvite, onAnswer, onMessage, onRemove }: Props) 
   const [name, setName] = React.useState("");
   const [email, setEmail] = React.useState("");
   const [busy, setBusy] = React.useState(false);
+  const [inviting, setInviting] = React.useState(false);
 
   const invite = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -25,12 +27,13 @@ function TeamPanel({ project, onInvite, onAnswer, onMessage, onRemove }: Props) 
     if (await onInvite(name.trim(), email.trim())) {
       setName("");
       setEmail("");
+      setInviting(false);
     }
     setBusy(false);
   };
 
   return (
-    <div className="flex max-w-3xl flex-col gap-4">
+    <div className="flex flex-col gap-4">
       {project.requests.length > 0 && (
         <section className="card !border-amber-200">
           <h2 className="section-title border-b border-amber-100 bg-amber-50 px-4 py-2.5">Waiting to join ({project.requests.length})</h2>
@@ -51,7 +54,14 @@ function TeamPanel({ project, onInvite, onAnswer, onMessage, onRemove }: Props) 
       )}
 
       <section className="card">
-        <h2 className="section-title border-b border-slate-100 px-4 py-3">Members ({project.members.length})</h2>
+        <header className="flex items-center justify-between gap-3 border-b border-slate-100 px-4 py-3">
+          <h2 className="section-title">Members ({project.members.length})</h2>
+          {project.isOwner && (
+            <button type="button" className="btn-primary" onClick={() => setInviting(true)}>
+              <UserPlus size={16} /> New invite
+            </button>
+          )}
+        </header>
         <ul>
           {project.members.map((m) => (
             <li key={m._id} className="flex flex-wrap items-center gap-3 border-b border-slate-100 px-4 py-3 last:border-0">
@@ -74,16 +84,25 @@ function TeamPanel({ project, onInvite, onAnswer, onMessage, onRemove }: Props) 
         </ul>
       </section>
 
-      {project.isOwner && (
-        <section className="card p-4">
-          <h2 className="section-title">Invite people</h2>
-          <p className="mb-3 text-sm text-slate-500">We&apos;ll email them an invitation. New people also get a temporary password.</p>
-          <form className="flex flex-col gap-2 sm:flex-row" onSubmit={invite}>
-            <input required maxLength={60} value={name} onChange={(e) => setName(e.target.value)} placeholder="Name" aria-label="Name" className="input" />
-            <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" aria-label="Email" className="input" />
-            <button type="submit" className="btn-primary" disabled={busy}><Send size={15} /> {busy ? "Sending…" : "Send invite"}</button>
+      {inviting && (
+        <Overlay label="New invite" onClose={() => setInviting(false)}>
+          <OverlayHeader title="New invite" note={project.name} onClose={() => setInviting(false)} />
+          <form className="flex flex-col gap-4 p-5" onSubmit={invite}>
+            <p className="text-sm text-slate-500">We&apos;ll email them an invitation. New people also get a temporary password.</p>
+            <label className="label">
+              Name
+              <input className="input" data-autofocus required maxLength={60} value={name} onChange={(e) => setName(e.target.value)} placeholder="Their name" />
+            </label>
+            <label className="label">
+              Email
+              <input className="input" required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="them@example.com" />
+            </label>
+            <div className="flex justify-end gap-2">
+              <button type="button" className="btn-secondary" onClick={() => setInviting(false)}>Cancel</button>
+              <button type="submit" className="btn-primary" disabled={busy}><Send size={15} /> {busy ? "Sending…" : "Send invite"}</button>
+            </div>
           </form>
-        </section>
+        </Overlay>
       )}
     </div>
   );

@@ -5,12 +5,19 @@ import Protected from "@/app/Components/ui/Protected";
 import useWorkspace from "@/hooks/useWorkspace";
 import { MessageSquare } from "lucide-react";
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import React, { Suspense, useEffect, useState } from "react";
 
 function Messages() {
   const { projects, loading, reload } = useWorkspace();
+  // a link from a notification, the search box or the People tab
+  const linked = useSearchParams().get("channel");
   // null until a first channel has been chosen for the visitor
-  const [selected, setSelected] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string | null>(linked);
+
+  useEffect(() => {
+    if (linked) setSelected(linked);
+  }, [linked]);
 
   useEffect(() => {
     if (selected !== null || loading) return;
@@ -35,9 +42,14 @@ function Messages() {
   }
 
   return (
-    <div className="h-full w-full p-3 md:p-6">
-      <h1 className="sr-only">Messages</h1>
-      <ChatWorkspace projects={projects} selected={selected ?? ""} onSelect={setSelected} onChange={reload} showNames />
+    <div className="flex h-full min-h-0 flex-col p-3 md:p-4">
+      {/* an open chat on a phone needs the whole height */}
+      <div className={`flex-shrink-0 ${selected ? "hidden md:block" : ""}`}>
+        <PageHeader title="Messages" note={`Chat with your team in ${projects.length} ${projects.length === 1 ? "project" : "projects"}`} />
+      </div>
+      <div className="min-h-[20rem] flex-1">
+        <ChatWorkspace projects={projects} selected={selected ?? ""} onSelect={setSelected} onChange={reload} showNames />
+      </div>
     </div>
   );
 }
@@ -45,7 +57,9 @@ function Messages() {
 export default function MessagesPage() {
   return (
     <Protected>
-      <Messages />
+      <Suspense>
+        <Messages />
+      </Suspense>
     </Protected>
   );
 }

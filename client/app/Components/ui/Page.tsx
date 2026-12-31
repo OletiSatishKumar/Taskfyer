@@ -6,7 +6,7 @@ import { isActive, navGroups } from "../layout/nav";
 
 // pages start right beside the sidebar and follow it when it opens or closes
 export function Page({ narrow = false, className = "", children }: { narrow?: boolean; className?: string; children: React.ReactNode }) {
-  return <div className={`stagger w-full px-4 py-6 md:px-8 md:py-8 ${narrow ? "max-w-3xl" : ""} ${className}`}>{children}</div>;
+  return <div className={`stagger w-full p-3 md:p-4 ${narrow ? "max-w-3xl" : ""} ${className}`}>{children}</div>;
 }
 
 // the banner on top of a page, with the icon its sidebar entry has

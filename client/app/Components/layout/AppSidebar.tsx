@@ -1,17 +1,15 @@
 "use client";
 import { useTasks } from "@/context/taskContext";
+import { useUserContext } from "@/context/userContext";
 import { isLate, statusOf } from "@/utils/tasks";
 import { Task } from "@/utils/types";
-import { ChevronsUpDown, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { LogOut, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { LayoutGroup, motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { useId, useState } from "react";
-import Avatar from "../ui/Avatar";
-import Menu from "../ui/Menu";
 import { CountKey, isActive, navGroups } from "./nav";
-import useUserMenu from "./useUserMenu";
 
 interface Props {
   collapsed: boolean;
@@ -23,7 +21,7 @@ function AppSidebar({ collapsed, onToggle, onNavigate }: Props) {
   const pathname = usePathname();
   const { tasks } = useTasks();
   const group = useId(); // the drawer and the sidebar each slide their own highlight
-  const { user, items, header } = useUserMenu();
+  const { logoutUser } = useUserContext();
   // drawn outside the scrolling list, so it is never cut off
   const [tip, setTip] = useState<{ label: string; top: number; left: number } | null>(null);
 
@@ -52,11 +50,11 @@ function AppSidebar({ collapsed, onToggle, onNavigate }: Props) {
 
   return (
     <div className="flex h-full min-h-0 flex-col bg-white">
-      <div className={`flex h-14 flex-shrink-0 items-center border-b border-slate-200 ${collapsed ? "justify-center" : "gap-2 px-4"}`}>
+      <div className={`flex h-16 flex-shrink-0 items-center border-b border-slate-200 ${collapsed ? "justify-center" : "gap-2 px-4"}`}>
         {!collapsed && (
           <Link href="/" className="mr-auto flex items-center gap-2" onClick={onNavigate}>
-            <Image src="/logo.png" width={28} height={28} alt="" className="h-7 w-7" priority />
-            <span className="text-base font-bold text-slate-900">Taskfyer</span>
+            <Image src="/logo.png" width={40} height={40} alt="" className="h-10 w-10" priority />
+            <span className="text-2xl font-bold tracking-tight text-slate-900">Taskfyer</span>
           </Link>
         )}
         {onToggle && (
@@ -69,11 +67,11 @@ function AppSidebar({ collapsed, onToggle, onNavigate }: Props) {
       <nav aria-label="Main" className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-3 py-3">
         <LayoutGroup id={group}>
         {navGroups.map((group, i) => (
-          <div key={group.title} className={i ? "mt-4" : ""}>
+          <div key={group.title} className={i ? "mt-5" : ""}>
             {collapsed ? (
               i > 0 && <div className="mx-2 mb-3 border-t border-slate-200" />
             ) : (
-              <p className="mb-1 px-2.5 text-[0.7rem] font-semibold uppercase tracking-wider text-slate-400">{group.title}</p>
+              <p className="mb-1 px-2.5 text-xs font-semibold uppercase tracking-wider text-slate-400">{group.title}</p>
             )}
             <ul className="flex flex-col gap-0.5">
               {group.items.map((item) => {
@@ -87,14 +85,14 @@ function AppSidebar({ collapsed, onToggle, onNavigate }: Props) {
                       onClick={onNavigate}
                       aria-label={item.label}
                       aria-current={active ? "page" : undefined}
-                      className={`group relative isolate flex h-9 items-center gap-3 rounded-sm text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-1 ${collapsed ? "justify-center" : "px-2.5"} ${active ? "text-white" : "text-slate-600 hover:bg-orange-50 hover:text-orange-700"}`}
+                      className={`group relative isolate flex h-11 items-center gap-3 rounded-sm text-base font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-1 ${collapsed ? "justify-center" : "px-2.5"} ${active ? "text-white" : "text-slate-600 hover:bg-orange-50 hover:text-orange-700"}`}
                       {...tooltip(item.label)}
                     >
                       {active && <motion.span layoutId="active" aria-hidden className="absolute inset-0 -z-10 rounded-sm bg-orange-600" transition={{ type: "spring", stiffness: 420, damping: 32 }} />}
-                      <Icon size={18} className="flex-shrink-0 transition-transform group-hover:-rotate-12 group-hover:scale-125" />
+                      <Icon size={21} className="flex-shrink-0 transition-transform group-hover:-rotate-12 group-hover:scale-125" />
                       {!collapsed && <span className="truncate">{item.label}</span>}
                       {!collapsed && count > 0 && (
-                        <span className={`ml-auto text-xs ${active ? "font-semibold text-white" : item.label === "Overdue" ? "font-semibold text-red-600" : "text-slate-400"}`}>{count}</span>
+                        <span className={`ml-auto text-sm ${active ? "font-semibold text-white" : item.label === "Overdue" ? "font-semibold text-red-600" : "text-slate-400"}`}>{count}</span>
                       )}
                     </Link>
                   </li>
@@ -107,26 +105,16 @@ function AppSidebar({ collapsed, onToggle, onNavigate }: Props) {
       </nav>
 
       <div className="flex-shrink-0 border-t border-slate-200 p-3">
-        <Menu
-          label="Account menu"
-          header={header}
-          items={items}
-          className={`flex h-11 w-full items-center gap-2.5 rounded-sm hover:bg-slate-200/60 ${collapsed ? "justify-center" : "px-2"}`}
-          trigger={
-            <>
-              <Avatar name={user.name} photo={user.photo} />
-              {!collapsed && (
-                <>
-                  <span className="min-w-0 flex-1 text-left">
-                    <span className="block truncate text-sm font-semibold text-slate-900">{user.name}</span>
-                    <span className="block truncate text-xs text-slate-500">{user.email}</span>
-                  </span>
-                  <ChevronsUpDown size={15} className="text-slate-400" />
-                </>
-              )}
-            </>
-          }
-        />
+        <button
+          type="button"
+          onClick={() => { setTip(null); logoutUser(); }}
+          aria-label="Log out"
+          className={`group flex h-11 w-full items-center gap-3 rounded-sm text-base font-medium text-red-600 outline-none transition-colors hover:bg-red-50 focus-visible:ring-2 focus-visible:ring-red-400 ${collapsed ? "justify-center" : "px-2.5"}`}
+          {...tooltip("Log out")}
+        >
+          <LogOut size={21} className="flex-shrink-0 transition-transform group-hover:translate-x-1" />
+          {!collapsed && "Log out"}
+        </button>
       </div>
 
       {collapsed && tip && (

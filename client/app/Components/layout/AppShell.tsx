@@ -8,6 +8,7 @@ import React, { useEffect, useState } from "react";
 import TaskFormPanel from "../tasks/TaskFormPanel";
 import { DialogProvider } from "../ui/Dialogs";
 import Overlay from "../ui/Overlay";
+import AppFooter from "./AppFooter";
 import AppHeader from "./AppHeader";
 import AppSidebar from "./AppSidebar";
 import CommandSearch from "./CommandSearch";
@@ -66,6 +67,7 @@ function Shell({ children }: { children: React.ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <AppHeader onMenu={() => setDrawer(true)} onSearch={() => setSearch(true)} />
         <main className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden">{children}</main>
+        <AppFooter />
         <MobileNav onMore={() => setDrawer(true)} />
       </div>
       <AnimatePresence>

@@ -107,6 +107,24 @@ export const getProject = asyncHandler(async (req, res) => {
   });
 });
 
+// only the fields that were sent are changed
+export const updateProject = asyncHandler(async (req, res) => {
+  const { name, description } = req.body;
+  if (name !== undefined) {
+    const next = clean(name);
+    if (!next || next.length > 60) {
+      return fail(res, 400, "Project name must be 1 to 60 characters");
+    }
+    req.project.name = next;
+  }
+  if (description !== undefined) {
+    req.project.description = clean(description).slice(0, 300);
+  }
+  await req.project.save();
+  await announce(req.project, { type: "project" });
+  res.json({ name: req.project.name, description: req.project.description });
+});
+
 export const deleteProject = asyncHandler(async (req, res) => {
   await removeProjectData(req.project._id);
   await announce(req.project, { type: "project" });

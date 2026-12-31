@@ -38,7 +38,7 @@ const tones = {
 function DashboardStatCard({ label, value, icon: Icon, tone, href, share }: { label: string; value: number; icon: LucideIcon; tone: keyof typeof tones; href: string; share: number }) {
   const color = tones[tone];
   return (
-    <Link href={href} className="card lift group relative flex flex-col gap-2 overflow-hidden p-4">
+    <Link href={href} className="card lift group relative flex flex-col gap-3 overflow-hidden p-5">
       <span className="flex items-center justify-between gap-2">
         <span className="truncate text-sm font-medium text-slate-500">{label}</span>
         <span className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-sm text-white transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110 ${color.tile}`}>
@@ -56,14 +56,15 @@ function DashboardStatCard({ label, value, icon: Icon, tone, href, share }: { la
 function Panel({ title, icon: Icon, href, children }: { title: string; icon: LucideIcon; href?: string; children: React.ReactNode }) {
   return (
     <section className="card flex min-w-0 flex-col overflow-hidden transition-shadow duration-300 hover:shadow-lg hover:shadow-slate-200/70">
-      <header className="flex h-12 flex-shrink-0 items-center gap-2.5 border-b border-slate-100 px-4">
+      <header className="flex h-14 flex-shrink-0 items-center gap-2.5 border-b border-slate-100 px-4">
         <span className="flex h-7 w-7 items-center justify-center rounded-sm bg-orange-50 text-orange-600">
           <Icon size={15} />
         </span>
-        <h2 className="section-title mr-auto">{title}</h2>
+        <h2 className="section-title mr-auto !text-base">{title}</h2>
         {href && <Link href={href} className="text-xs font-medium text-orange-600 hover:underline">View all</Link>}
       </header>
-      {children}
+      {/* empty states sit in the middle, lists start at the top */}
+      <div className="flex min-h-[12rem] flex-1 flex-col [&>div]:my-auto">{children}</div>
     </section>
   );
 }
@@ -101,11 +102,11 @@ function Week({ done }: { done: Task[] }) {
   const days = Array.from({ length: 7 }, (_, i) => {
     const date = moment().subtract(6 - i, "days");
     const day = date.format(DAY);
-    return { day, name: date.format("dd"), count: done.filter((t) => moment(t.updatedAt).format(DAY) === day).length };
+    return { day, name: date.format("ddd"), count: done.filter((t) => moment(t.updatedAt).format(DAY) === day).length };
   });
   const most = Math.max(1, ...days.map((d) => d.count));
   return (
-    <ul className="flex h-40 items-stretch gap-2 p-4">
+    <ul className="flex min-h-[14rem] flex-1 items-stretch gap-2 p-4">
       {days.map(({ day, name, count }, i) => (
         <li key={day} className="flex flex-1 flex-col items-center gap-1.5" aria-label={`${moment(day, DAY).format("dddd")}: ${count} completed`}>
           <span aria-hidden className="text-xs tabular-nums text-slate-500">{count}</span>
@@ -124,7 +125,7 @@ function Lines({ tasks, showDone }: { tasks: Task[]; showDone?: boolean }) {
   return (
     <ul className="stagger">
       {tasks.map((task) => (
-        <li key={task._id} className="flex h-9 items-center gap-3 border-b border-slate-50 px-4 last:border-0 hover:bg-slate-50">
+        <li key={task._id} className="flex h-11 items-center gap-3 border-b border-slate-50 px-4 last:border-0 hover:bg-slate-50">
           <TaskCheck task={task} />
           <button type="button" onClick={() => openModalForEdit(task)} className={`min-w-0 flex-1 truncate text-left text-sm ${task.completed ? "text-slate-500" : "text-slate-900"}`}>
             {task.title}
@@ -199,22 +200,31 @@ function Overview() {
           </Panel>
         </div>
 
-        <div className="stagger flex min-w-0 flex-col gap-4">
+        <div className="stagger flex min-w-0 flex-col gap-4 [&>section]:flex-1">
           <Panel title="Completed this week" icon={BarChart3}>
             <Week done={done} />
           </Panel>
 
           <Panel title="Open tasks by priority" icon={Flag}>
-            <ul className="flex flex-col gap-3 p-4">
+            <ul className="flex flex-1 flex-col gap-3 p-4">
               {priorities.map((p) => {
                 const count = open.filter((t) => t.priority === p.id).length;
+                const part = open.length ? Math.round((count / open.length) * 100) : 0;
                 return (
-                  <li key={p.id} className="flex items-center gap-3 text-sm">
-                    <span className="w-16 flex-shrink-0 text-slate-600">{p.label}</span>
-                    <span className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
-                      <span className={`grow block h-full rounded-full ${p.dot}`} style={{ width: `${open.length ? (count / open.length) * 100 : 0}%` }} />
+                  <li key={p.id} className={`lift flex flex-1 flex-col justify-center gap-3 rounded-lg p-4 ${p.badge}`}>
+                    <div className="flex items-center gap-3">
+                      <span aria-hidden className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-sm text-white ${p.dot}`}>
+                        <Flag size={18} />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-semibold">{p.label} priority</span>
+                        <span className="block text-xs text-slate-500">{part}% of open tasks</span>
+                      </span>
+                      <span className="text-3xl font-bold tabular-nums"><CountUp value={count} /></span>
+                    </div>
+                    <span aria-hidden className="h-1.5 overflow-hidden rounded-full bg-white">
+                      <span className={`grow block h-full rounded-full ${p.dot}`} style={{ width: `${part}%` }} />
                     </span>
-                    <span className="w-6 flex-shrink-0 text-right tabular-nums text-slate-500">{count}</span>
                   </li>
                 );
               })}

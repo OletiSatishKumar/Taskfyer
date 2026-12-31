@@ -6,7 +6,7 @@ import { API, errorMessage } from "@/utils/api";
 import { isLate, statusOf } from "@/utils/tasks";
 import { Person, Project, ProjectTask, Task } from "@/utils/types";
 import axios from "axios";
-import { Plus, Search, UserRound } from "lucide-react";
+import { Hand, Plus, Search, UserRound } from "lucide-react";
 import React, { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import TaskCard, { DRAG } from "../tasks/TaskCard";
@@ -14,7 +14,12 @@ import Avatar from "../ui/Avatar";
 import { Skeleton } from "../ui/Page";
 import { progressOf } from "./progress";
 
-const order = { progress: 0, todo: 1, done: 2 };
+// the groups inside a person's column, in the order they matter
+const groups = [
+  { id: "progress", label: "In progress", dot: "bg-yellow-500" },
+  { id: "todo", label: "To do", dot: "bg-slate-400" },
+  { id: "done", label: "Done", dot: "bg-emerald-500" },
+] as const;
 
 interface Props {
   project: Project;
@@ -90,27 +95,62 @@ function TeamBoard({ project, userId, highlight }: Props) {
     projectId: project._id,
   });
 
+  const summary = [
+    { label: "All tasks", value: tasks.length, tone: "text-slate-900" },
+    { label: "To do", value: tasks.filter((t) => statusOf(t) === "todo").length, tone: "text-slate-500" },
+    { label: "In progress", value: tasks.filter((t) => statusOf(t) === "progress").length, tone: "text-yellow-600" },
+    { label: "Done", value: overall.done, tone: "text-emerald-600" },
+  ];
+
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-4">
+      {/* where the whole project stands */}
+      <section className="card flex flex-wrap items-center gap-x-10 gap-y-3 px-5 py-4">
+        <dl className="flex flex-wrap gap-x-8 gap-y-2">
+          {summary.map((item) => (
+            <div key={item.label} className="flex flex-col-reverse">
+              <dt className="text-xs text-slate-500">{item.label}</dt>
+              <dd className={`text-2xl font-bold tabular-nums ${item.tone}`}>{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="min-w-[12rem] flex-1">
+          <p className="mb-1.5 flex justify-between text-xs font-medium text-slate-500">
+            <span>Project progress</span>
+            <span>{overall.percent}%</span>
+          </p>
+          <span aria-hidden className="block h-2.5 overflow-hidden rounded-full bg-slate-100">
+            <span className="grow block h-full rounded-full bg-orange-600 transition-all duration-700" style={{ width: `${overall.percent}%` }} />
+          </span>
+        </div>
+      </section>
+
       <div className="flex flex-wrap items-center gap-2">
         <label className="relative min-w-[10rem] flex-1 sm:max-w-xs">
           <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input className="input !pl-9" type="search" placeholder="Search tasks" aria-label="Search tasks" value={search} onChange={(e) => setSearch(e.target.value)} />
         </label>
-        <button type="button" aria-pressed={onlyMine} onClick={() => setOnlyMine(!onlyMine)} className={`btn-secondary ${onlyMine ? "!border-orange-200 !bg-orange-50 !text-orange-700" : ""}`}>
-          Only my tasks
-        </button>
-        <span className="text-sm text-slate-500">{overall.done} of {overall.total} done</span>
+        <div role="group" aria-label="Whose tasks" className="flex rounded-full border border-slate-200 bg-white p-0.5">
+          {[{ mine: false, label: "Everyone" }, { mine: true, label: "Just me" }].map((choice) => (
+            <button key={choice.label} type="button" aria-pressed={onlyMine === choice.mine} onClick={() => setOnlyMine(choice.mine)} className={`h-8 rounded-full px-4 text-sm font-medium transition-colors ${onlyMine === choice.mine ? "bg-orange-600 text-white" : "text-slate-600 hover:text-orange-700"}`}>
+              {choice.label}
+            </button>
+          ))}
+        </div>
         <button type="button" className="btn-primary ml-auto" onClick={() => openModalForAdd({ projectId: project._id })}>
           <Plus size={16} /> Add task
         </button>
       </div>
-      <p className="text-xs text-slate-400">Drag a card onto a person to hand it over.</p>
 
-      <div className="flex flex-col gap-3 md:flex-row md:items-start md:overflow-x-auto md:pb-2">
+      <p className="flex items-center gap-2 rounded-sm bg-orange-50 px-3 py-2 text-sm text-slate-600">
+        <Hand size={16} className="flex-shrink-0 text-orange-600" />
+        Each box is one person. Drag a task from one box to another to hand it over.
+      </p>
+
+      <div className="stagger grid grid-cols-[repeat(auto-fill,minmax(min(100%,18rem),1fr))] items-start gap-4">
         {lanes.map(({ id, person, all, shown }) => {
           const name = person?.name ?? "Unassigned";
-          const { done, total } = progressOf(all);
+          const { done, total, percent } = progressOf(all);
           const late = all.filter(isLate).length;
           return (
             <section
@@ -123,29 +163,53 @@ function TeamBoard({ project, userId, highlight }: Props) {
               }}
               onDragLeave={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setOver(null)}
               onDrop={(e) => drop(id, e)}
-              className={`flex min-w-0 flex-col gap-2 rounded border p-2 transition-colors md:w-72 md:flex-shrink-0 ${over === id ? "border-orange-300 bg-orange-50" : "border-transparent bg-slate-100/70"}`}
+              className={`flex min-w-0 flex-col overflow-hidden rounded border-2 transition-colors ${over === id ? "border-dashed border-orange-500 bg-orange-50" : "border-slate-200 bg-white"}`}
             >
-              <header className="flex items-center gap-2.5 px-1 py-1">
-                {person ? (
-                  <Avatar name={person.name} />
-                ) : (
-                  <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-dashed border-slate-300 bg-white text-slate-400"><UserRound size={15} /></span>
-                )}
-                <div className="min-w-0 flex-1">
-                  <h2 className="truncate text-sm font-semibold">{name}{id === userId && <span className="font-normal text-slate-400"> (you)</span>}</h2>
-                  <p className="text-xs text-slate-500">
-                    {total} assigned · {done} done
-                    {late > 0 && <span className="font-semibold text-red-600"> · {late} late</span>}
-                  </p>
+              <header className="border-b border-slate-100 px-4 py-3">
+                <div className="flex items-center gap-3">
+                  {person ? (
+                    <Avatar name={person.name} size="md" />
+                  ) : (
+                    <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border border-dashed border-slate-300 text-slate-400"><UserRound size={17} /></span>
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <h2 className="truncate text-sm font-semibold">{name}{id === userId && <span className="ml-1.5 rounded-full bg-orange-100 px-2 py-0.5 text-xs font-medium text-orange-700">You</span>}</h2>
+                    <p className="text-xs text-slate-500">
+                      {person ? (total ? `${done} of ${total} done` : "No tasks yet") : `${total} waiting for an owner`}
+                      {late > 0 && <span className="font-semibold text-red-600"> · {late} late</span>}
+                    </p>
+                  </div>
+                  <button type="button" className="btn-icon border border-slate-200" aria-label={`New task for ${name}`} title={`New task for ${name}`} onClick={() => openModalForAdd({ projectId: project._id, assignee: id })}>
+                    <Plus size={16} />
+                  </button>
                 </div>
-                <button type="button" className="btn-icon !h-7 !w-7" aria-label={`New task for ${name}`} onClick={() => openModalForAdd({ projectId: project._id, assignee: id })}>
-                  <Plus size={16} />
-                </button>
+                {person && (
+                  <span aria-hidden className="mt-2.5 block h-1.5 overflow-hidden rounded-full bg-slate-100">
+                    <span className="block h-full rounded-full bg-emerald-500 transition-all duration-700" style={{ width: `${percent}%` }} />
+                  </span>
+                )}
               </header>
-              {[...shown]
-                .sort((a, b) => order[statusOf(a)] - order[statusOf(b)])
-                .map((task) => <TaskCard key={task._id} task={card(task)} highlight={task._id === highlight} />)}
-              {shown.length === 0 && <p className="rounded-sm border border-dashed border-slate-300 py-6 text-center text-xs text-slate-400">No tasks</p>}
+
+              <div className="flex flex-col gap-4 p-3">
+                {groups.map((group) => {
+                  const here = shown.filter((t) => statusOf(t) === group.id);
+                  if (!here.length) return null;
+                  return (
+                    <div key={group.id} className="flex flex-col gap-4">
+                      <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                        <span aria-hidden className={`h-2 w-2 rounded-full ${group.dot}`} /> {group.label} · {here.length}
+                      </h3>
+                      {here.map((task) => <TaskCard key={task._id} task={card(task)} highlight={task._id === highlight} />)}
+                    </div>
+                  );
+                })}
+                {shown.length === 0 && (
+                  <button type="button" onClick={() => openModalForAdd({ projectId: project._id, assignee: id })} className="flex flex-col items-center gap-1.5 rounded-sm border border-dashed border-slate-300 py-6 text-sm text-slate-500 transition-colors hover:border-orange-400 hover:text-orange-600">
+                    <Plus size={18} />
+                    {search.trim() && total ? "No match. Add a task" : "Add a task"}
+                  </button>
+                )}
+              </div>
             </section>
           );
         })}

@@ -1,5 +1,4 @@
 "use client";
-import { github, profile } from "@/utils/Icons";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
@@ -24,11 +23,6 @@ const columns = [
   },
 ];
 
-const social = [
-  { label: "GitHub", icon: github, href: "https://github.com/OletiSatish" },
-  { label: "LinkedIn", icon: profile, href: "https://in.linkedin.com/in/satisholeti" },
-];
-
 function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-orange-100 bg-orange-50 text-zinc-600">
@@ -44,7 +38,7 @@ function Footer() {
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="mx-auto grid max-w-[90rem] gap-10 px-5 lg:px-12 py-12 md:grid-cols-[2fr_1fr_1fr_1fr]"
+        className="mx-auto grid max-w-[90rem] gap-10 px-5 lg:px-12 py-12 md:grid-cols-[2fr_1fr_1fr]"
       >
         <div>
           <div className="flex items-center gap-3">
@@ -74,23 +68,6 @@ function Footer() {
           </div>
         ))}
 
-        <div>
-          <h3 className="mb-4 font-bold text-zinc-900">Connect</h3>
-          <div className="flex gap-3">
-            {social.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={item.label}
-                className="flex h-12 w-12 items-center justify-center rounded-full border border-orange-200 bg-white text-xl text-orange-600 transition hover:-translate-y-1 hover:border-transparent hover:bg-orange-600 hover:text-white"
-              >
-                {item.icon}
-              </a>
-            ))}
-          </div>
-        </div>
       </motion.div>
 
       <p className="border-t border-orange-100 px-5 lg:px-12 py-6 text-center text-sm text-zinc-500">

@@ -27,7 +27,7 @@ function AppHeader({ onMenu, onSearch }: Props) {
   }, []);
 
   return (
-    <header className="flex h-14 flex-shrink-0 items-center gap-2 border-b border-slate-200 bg-white px-3 md:px-6">
+    <header className="flex h-16 flex-shrink-0 items-center gap-2 border-b border-slate-200 bg-white px-3 md:px-4">
       <button type="button" className="btn-icon md:hidden" onClick={onMenu} aria-label="Open menu">
         <MenuIcon size={19} />
       </button>
@@ -49,16 +49,18 @@ function AppHeader({ onMenu, onSearch }: Props) {
         </ol>
       </nav>
 
-      <button type="button" onClick={onSearch} className="hidden h-9 w-64 items-center gap-2 rounded-sm border border-slate-200 bg-slate-50 px-3 text-sm text-slate-400 hover:border-slate-300 lg:flex">
+      <button type="button" onClick={onSearch} className="hidden h-9 w-96 flex-shrink-0 items-center gap-2 rounded-sm border border-slate-200 bg-slate-50 px-3 text-sm text-slate-400 hover:border-slate-300 lg:flex">
         <Search size={15} />
         <span className="flex-1 text-left">Search…</span>
         <kbd className={key}>{mod} K</kbd>
       </button>
-      <button type="button" onClick={onSearch} className="btn-icon lg:hidden" aria-label="Search">
-        <Search size={18} />
-      </button>
-      <NotificationDropdown />
-      <Menu label="Account menu" header={header} items={items} className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full" trigger={<Avatar name={user.name} photo={user.photo} />} />
+      <div className="flex flex-shrink-0 items-center justify-end gap-2 lg:flex-1">
+        <button type="button" onClick={onSearch} className="btn-icon lg:hidden" aria-label="Search">
+          <Search size={18} />
+        </button>
+        <NotificationDropdown />
+        <Menu label="Account menu" header={header} items={items} className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full" trigger={<Avatar name={user.name} photo={user.photo} />} />
+      </div>
     </header>
   );
 }
