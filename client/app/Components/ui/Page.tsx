@@ -1,6 +1,6 @@
 "use client";
 import { LucideIcon } from "lucide-react";
-import { usePathname } from "next/navigation";
+import usePath from "@/hooks/usePath";
 import React from "react";
 import { isActive, navGroups } from "../layout/nav";
 
@@ -11,7 +11,7 @@ export function Page({ narrow = false, className = "", children }: { narrow?: bo
 
 // the banner on top of a page, with the icon its sidebar entry has
 export function PageHeader({ title, note, children }: { title: React.ReactNode; note?: React.ReactNode; children?: React.ReactNode }) {
-  const pathname = usePathname().replace(/(.)\/$/, "$1");
+  const pathname = usePath();
   const Icon = navGroups.flatMap((group) => group.items).find((item) => isActive(pathname, item.href))?.icon;
   return (
     <div className={`hero relative isolate mb-5 flex flex-wrap items-center gap-4 overflow-hidden rounded-lg p-5`}>

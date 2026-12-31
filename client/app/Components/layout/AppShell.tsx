@@ -3,7 +3,7 @@ import { useTasks } from "@/context/taskContext";
 import { useUserContext } from "@/context/userContext";
 import useBareLayout from "@/hooks/useBareLayout";
 import { AnimatePresence, MotionConfig } from "framer-motion";
-import { usePathname } from "next/navigation";
+import usePath from "@/hooks/usePath";
 import React, { useEffect, useState } from "react";
 import TaskFormPanel from "../tasks/TaskFormPanel";
 import { DialogProvider } from "../ui/Dialogs";
@@ -15,7 +15,7 @@ import CommandSearch from "./CommandSearch";
 import MobileNav from "./MobileNav";
 
 function Shell({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
+  const pathname = usePath();
   const { openModalForAdd, editor } = useTasks();
   const [collapsed, setCollapsed] = useState(false);
   const [drawer, setDrawer] = useState(false);

@@ -1,7 +1,7 @@
 "use client";
 import { FolderKanban, Layers, LayoutDashboard, ListTodo, Menu } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import usePath from "@/hooks/usePath";
 import React from "react";
 import { isActive } from "./nav";
 
@@ -15,7 +15,7 @@ const tabs = [
 const tab = "flex h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[0.7rem] font-medium";
 
 function MobileNav({ onMore }: { onMore: () => void }) {
-  const pathname = usePathname();
+  const pathname = usePath();
   return (
     <nav aria-label="Quick" className="flex flex-shrink-0 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] md:hidden">
       {tabs.map(({ label, href, icon: Icon }) => {
