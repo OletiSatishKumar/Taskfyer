@@ -11,6 +11,9 @@ import { startEvents } from "./src/helpers/events.js";
 
 dotenv.config();
 
+// browsers send the origin without a trailing slash, so drop one from the setting
+process.env.CLIENT_URL = process.env.CLIENT_URL?.replace(/\/+$/, "");
+
 const port = process.env.PORT || 8000;
 
 const app = express();

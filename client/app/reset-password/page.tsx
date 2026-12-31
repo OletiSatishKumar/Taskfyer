@@ -4,6 +4,7 @@ import AuthField, { SubmitButton, authLink, passwordError } from "@/app/Componen
 import AuthShell from "@/app/Components/auth/AuthShell/AuthShell";
 import { useUserContext } from "@/context/userContext";
 import Link from "next/link";
+import { Lock } from "lucide-react";
 import React, { Suspense, useState } from "react";
 
 function ResetPasswordPage() {
@@ -27,8 +28,8 @@ function ResetPasswordPage() {
   return (
     <AuthShell title="Reset your password" subtitle="Choose a new password." footer={<Link href="/login" className={authLink}>Back to log in</Link>}>
       <form noValidate className="flex flex-col gap-4" onSubmit={submit}>
-        <AuthField id="password" label="New password" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} error={tried ? passwordError(password) : ""} />
-        <AuthField id="confirmPassword" label="Confirm password" type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} error={tried ? mismatch : ""} />
+        <AuthField id="password" icon={Lock} label="New password" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} error={tried ? passwordError(password) : ""} />
+        <AuthField id="confirmPassword" icon={Lock} label="Confirm password" type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} error={tried ? mismatch : ""} />
         <SubmitButton busy={busy}>Reset password</SubmitButton>
       </form>
     </AuthShell>

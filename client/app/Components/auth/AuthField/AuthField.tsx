@@ -6,9 +6,10 @@ interface Props extends React.InputHTMLAttributes<HTMLInputElement> {
   id: string;
   label: string;
   error?: string;
+  icon?: React.ElementType;
 }
 
-function AuthField({ id, label, error, type = "text", ...props }: Props) {
+function AuthField({ id, label, error, type = "text", icon: Icon, ...props }: Props) {
   const [show, setShow] = React.useState(false);
   const isPassword = type === "password";
 
@@ -18,11 +19,12 @@ function AuthField({ id, label, error, type = "text", ...props }: Props) {
         {label}
       </label>
       <div className="relative">
+        {Icon && <Icon size={17} aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />}
         <input
           id={id}
           name={id}
           type={isPassword && show ? "text" : type}
-          className={`input !h-10 ${isPassword ? "!pr-11" : ""}`}
+          className={`input ${Icon ? "has-icon" : "!h-10"} ${isPassword ? "!pr-11" : ""}`}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${id}-error` : undefined}
           {...props}
@@ -47,13 +49,13 @@ export function FormError({ children }: { children: React.ReactNode }) {
 
 export function SubmitButton({ busy, children, ...props }: React.ButtonHTMLAttributes<HTMLButtonElement> & { busy?: boolean }) {
   return (
-    <button type="submit" {...props} disabled={busy || props.disabled} className="btn-primary !h-10 w-full">
+    <button type="submit" {...props} disabled={busy || props.disabled} className="btn-primary w-full">
       {busy && <span aria-hidden className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />}
       {children}
     </button>
   );
 }
 
-export const authLink = "font-semibold text-indigo-600 hover:underline";
+export const authLink = "font-semibold text-[#5b4bd5] hover:underline";
 
 export default AuthField;

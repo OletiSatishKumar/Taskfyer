@@ -1,5 +1,6 @@
 "use client";
 import { useUserContext } from "@/context/userContext";
+import { Mail } from "lucide-react";
 import React, { useState } from "react";
 import AuthField, { SubmitButton, emailError } from "../AuthField/AuthField";
 
@@ -20,8 +21,8 @@ function ForgotPasswordForm() {
 
   return (
     <form noValidate className="flex flex-col gap-4" onSubmit={submit}>
-      <AuthField id="email" label="Email" type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} error={tried ? emailError(email) : ""} />
-      <SubmitButton busy={busy}>Send reset link</SubmitButton>
+      <AuthField id="email" icon={Mail} label="Email" type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} error={tried ? emailError(email) : ""} />
+      <SubmitButton busy={busy} disabled={!email}>Send reset link</SubmitButton>
     </form>
   );
 }
