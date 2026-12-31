@@ -18,7 +18,7 @@ function Journey() {
   const done = step === stations.length - 1;
 
   return (
-    <div aria-hidden className="relative mx-auto h-[24rem] w-full max-w-[84rem]">
+    <div aria-hidden className="relative mx-auto h-[28rem] w-full md:h-[24rem] max-w-[84rem]">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
         <path d="M12.5 62C25 62 25 34 37.5 34S50 62 62.5 62S75 34 87.5 34" fill="none" stroke="#ffedd5" strokeWidth="6" vectorEffect="non-scaling-stroke" />
         <motion.path
@@ -48,12 +48,13 @@ function Journey() {
       ))}
 
       <motion.div
-        className="absolute z-10 w-24 md:w-48"
+        // phones have no room beside the stations, so the card waits below them
+        className="absolute z-10 w-48 max-md:!left-1/2 max-md:!top-full"
         initial={false}
         animate={{ left: `${stations[step].x}%`, top: `${stations[step].y}%` }}
         transition={{ type: "spring", stiffness: 70, damping: 14 }}
       >
-        <div className="absolute bottom-12 left-0 -translate-x-1/2 rounded-2xl border border-gray-100 bg-white p-3 text-center shadow-2xl md:w-48">
+        <div className="absolute bottom-2 left-0 w-48 -translate-x-1/2 md:bottom-12 rounded-2xl border border-gray-100 bg-white p-3 text-center shadow-2xl">
           <p className={`text-xs font-bold md:text-base ${done ? "text-gray-400 line-through" : "text-gray-900"}`}>Launch website</p>
           <p className="mt-1 text-xs font-semibold text-[#c2410c] md:text-sm">{stations[step].note}</p>
         </div>

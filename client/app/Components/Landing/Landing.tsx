@@ -40,9 +40,9 @@ function Landing() {
     <div ref={scroller} className="h-full w-full overflow-auto scroll-smooth bg-white">
       <motion.div className="brand-fill fixed left-0 top-0 z-30 h-1 w-full origin-left" style={{ scaleX: progress }} />
       <nav className="sticky top-0 z-20 border-b border-gray-100 bg-white/85 backdrop-blur">
-        <div className="mx-auto flex max-w-[90rem] items-center justify-between gap-4 px-5 lg:px-12 py-3">
-          <Link href="/" className="flex items-center gap-2 text-xl font-bold text-gray-900">
-            <Image src="/logo.png" width={40} height={40} alt="" className="h-10 w-10" priority />
+        <div className="mx-auto flex max-w-[90rem] items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-5 lg:px-12">
+          <Link href="/" className="flex items-center gap-2 text-lg font-bold text-gray-900 sm:text-xl">
+            <Image src="/logo.png" width={40} height={40} alt="" className="h-9 w-9 sm:h-10 sm:w-10" priority />
             Taskfyer
           </Link>
           <div className="hidden gap-8 font-medium text-gray-600 md:flex">
@@ -50,9 +50,9 @@ function Landing() {
             <a href="#how" className="hover:text-[#c2410c]">How it works</a>
             <a href="#who" className="hover:text-[#c2410c]">Who it&apos;s for</a>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-shrink-0 items-center gap-3 whitespace-nowrap text-sm sm:gap-4 sm:text-base">
             <Link href="/login" className="font-semibold text-gray-700 hover:text-[#c2410c]">Log in</Link>
-            <Link href="/register" className="brand-fill rounded-full px-5 py-2 font-semibold text-white">
+            <Link href="/register" className="brand-fill rounded-full px-4 py-2 font-semibold sm:px-5 text-white">
               Sign up
             </Link>
           </div>
@@ -96,7 +96,7 @@ function Landing() {
             whileHover={{ y: -4 }}
             onClick={() => scroller.current?.scrollTo({ top: 0, behavior: "smooth" })}
             aria-label="Back to top"
-            className="brand-fill fixed bottom-6 right-6 z-30 flex h-14 w-14 items-center justify-center rounded-full text-white shadow-xl"
+            className="brand-fill fixed bottom-4 right-4 z-30 flex h-11 w-11 sm:bottom-6 sm:right-6 sm:h-14 sm:w-14 items-center justify-center rounded-full text-white shadow-xl"
           >
             <ArrowUp size={22} />
           </motion.button>

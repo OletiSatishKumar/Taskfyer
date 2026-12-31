@@ -126,7 +126,7 @@ function Notepad() {
       transition={{ type: "spring", stiffness: 80, damping: 14, delay: 0.2 }}
       className="relative mx-auto w-full max-w-md lg:mr-2"
     >
-      <div className="absolute -top-16 right-0 z-20 flex rounded-full border border-gray-200 bg-white p-1 text-sm font-semibold shadow-sm">
+      <div className="absolute -top-16 right-0 z-20 flex whitespace-nowrap rounded-full border border-gray-200 bg-white p-1 text-sm font-semibold shadow-sm">
         {pages.map((item, i) => (
           <button
             key={item.tab}
@@ -161,7 +161,7 @@ function Notepad() {
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.div
             key={page}
-            className="relative w-full origin-top rounded-2xl bg-white px-6 pb-6 pt-9 shadow-2xl shadow-[#ea580c]/20 [backface-visibility:hidden]"
+            className="relative w-full origin-top rounded-2xl bg-white px-4 pb-6 pt-9 sm:px-6 shadow-2xl shadow-[#ea580c]/20 [backface-visibility:hidden]"
             initial={{ opacity: 0.6, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1, rotateX: 0, zIndex: 1 }}
             exit={{ rotateX: 115, opacity: 0, zIndex: 2 }}
@@ -174,7 +174,7 @@ function Notepad() {
                   const written = tick >= i * WRITE;
                   const crossed = tick >= CROSS + i * 2;
                   return (
-                    <li key={line.text} className="flex h-[3.25rem] items-center gap-4 border-b border-[#ffedd5]">
+                    <li key={line.text} className="flex h-[3.25rem] items-center gap-3 border-b border-[#ffedd5] sm:gap-4">
                       <span className={`flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-md border-2 transition-colors ${crossed ? "border-[#f97316] bg-[#f97316] text-white" : "border-gray-300"}`}>
                         {crossed && (
                           <motion.span initial={{ scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }}>
@@ -182,7 +182,7 @@ function Notepad() {
                           </motion.span>
                         )}
                       </span>
-                      <span className="relative text-3xl">
+                      <span className="relative text-2xl sm:text-3xl">
                         <motion.span
                           className="inline-block whitespace-nowrap"
                           initial={false}
@@ -235,12 +235,12 @@ function HeroBanner() {
   return (
     <div className="relative isolate flex min-h-[calc(100dvh-4rem)] items-center overflow-hidden bg-[#fffaf5] px-5 py-10 lg:px-12">
 
-      <div className="mx-auto grid w-full max-w-[84rem] items-center gap-14 lg:grid-cols-[1.15fr_1fr]">
+      <div className="mx-auto grid w-full max-w-[84rem] grid-cols-[minmax(0,1fr)] items-center gap-24 lg:gap-14 lg:grid-cols-[1.15fr_1fr]">
         <div className="text-center lg:text-left">
           <motion.p {...rise(0)} className="mb-5 inline-block rounded-full border border-[#fed7aa] bg-white px-4 py-1.5 text-sm font-semibold text-[#c2410c] shadow-sm">
             Task manager for you and your team
           </motion.p>
-          <motion.h1 {...rise(0.1)} className="text-5xl font-extrabold leading-[1.1] tracking-tight text-gray-900 md:text-6xl xl:text-7xl">
+          <motion.h1 {...rise(0.1)} className="text-4xl font-extrabold min-[360px]:text-5xl leading-[1.1] tracking-tight text-gray-900 md:text-6xl xl:text-7xl">
             Plan it. Do it.
             <br />
             <span className="relative inline-block text-[#c2410c]">
@@ -250,7 +250,7 @@ function HeroBanner() {
               </svg>
             </span>
           </motion.h1>
-          <motion.p {...rise(0.25)} className="mx-auto mt-7 max-w-lg text-xl text-gray-500 lg:mx-0">
+          <motion.p {...rise(0.25)} className="mx-auto mt-7 max-w-lg text-lg sm:text-xl text-gray-500 lg:mx-0">
             Get everything out of your head and onto one clear list, then enjoy ticking it off.
           </motion.p>
           <motion.div {...rise(0.4)} className="mt-8 flex flex-wrap justify-center gap-4 lg:justify-start">

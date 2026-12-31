@@ -74,7 +74,7 @@ function MiniBoard() {
           <p className="mb-2 text-xs font-bold uppercase text-gray-400">{name}</p>
           <div className="mb-2 h-8 rounded-lg bg-gray-100" />
           {at === i && (
-            <motion.div layoutId="moving-card" transition={{ type: "spring", stiffness: 180, damping: 20 }} className="brand-fill rounded-lg p-2 text-sm font-semibold text-white shadow-lg">
+            <motion.div layoutId="moving-card" transition={{ type: "spring", stiffness: 180, damping: 20 }} className="brand-fill rounded-lg p-2 text-xs font-semibold text-white shadow-lg sm:text-sm">
               New design
             </motion.div>
           )}

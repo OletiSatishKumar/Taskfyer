@@ -70,7 +70,7 @@ function Footer() {
 
       </motion.div>
 
-      <p className="border-t border-orange-100 px-5 lg:px-12 py-6 text-center text-sm text-zinc-500">
+      <p className="border-t border-orange-100 px-5 lg:px-12 pb-20 pt-6 text-center text-sm sm:py-6 text-zinc-500">
         © {new Date().getFullYear()} Taskfyer. All rights reserved.
       </p>
     </footer>

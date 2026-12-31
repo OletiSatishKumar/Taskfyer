@@ -20,7 +20,7 @@ function SignUp() {
     <div className="flex flex-col gap-2">
       {fields.map(({ icon: Icon, value }, i) => (
         <p key={i} className="flex h-10 items-center gap-3 rounded-xl border border-gray-200 bg-white px-3 text-sm text-gray-700">
-          <Icon size={16} className="text-gray-400" />
+          <Icon size={16} className="flex-shrink-0 text-gray-400" />
           {value}
         </p>
       ))}
@@ -126,7 +126,7 @@ function Steps() {
       {steps.map(({ title, text, Demo }, i) => {
         const flip = i % 2 === 1;
         return (
-          <li key={title} className="relative grid items-center gap-6 pb-16 pl-16 last:pb-0 md:grid-cols-2 md:gap-24 md:pl-0">
+          <li key={title} className="relative grid grid-cols-[minmax(0,1fr)] items-center gap-6 pb-16 pl-16 last:pb-0 md:grid-cols-2 md:gap-24 md:pl-0">
             {/* line to the next step, drawn when this one scrolls into view */}
             {i < steps.length - 1 && (
               <motion.span
